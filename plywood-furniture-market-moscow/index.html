@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мебель из фанеры — рынок Москвы и Подмосковья: визуальный отчёт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fff; --line:#e9e3d6; --ink:#14171e; --ink2:#3a4256; --muted:#7c7a72;
+  --primary:#2f6f5e; --accent:#c97b3f;
+  --primary-soft:rgba(47,111,94,.09); --accent-soft:rgba(201,123,63,.12);
+  --shadow:0 2px 8px rgba(0,0,0,.04); --shadow2:0 4px 16px -2px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Manrope','Outfit',system-ui,sans-serif; font-size:15px; line-height:1.58;
+  background-image:radial-gradient(1100px 520px at 8% -8%, rgba(47,111,94,.055), transparent 62%),
+                   radial-gradient(900px 480px at 96% 4%, rgba(201,123,63,.05), transparent 60%);
+  background-attachment:fixed;
+}
+h1,h2,h3{font-family:'Playfair Display','DM Serif Display',Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(29px,4.6vw,44px);line-height:1.12}
+h2{font-size:clamp(22px,2.8vw,29px);line-height:1.2}
+h3{font-size:17px;line-height:1.3}
+p{margin:0 0 10px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+section{margin:52px 0}
+@media (min-width:768px){section{margin:66px 0}}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 8px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--primary);margin-bottom:18px}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.lead{font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:66ch;margin:16px 0 0}
+.metaline{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.metaline b{color:var(--ink2);font-weight:500}
+
+/* ---------- stat grid (asymmetric, no 3-equal-cards) ---------- */
+.stats{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
+@media (min-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.stats{grid-template-columns:1.35fr 1fr 1fr;gap:14px}}
+.cols.cols2{grid-template-columns:1fr}
+@media (min-width:560px){.cols.cols2{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .k{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:clamp(19px,2.4vw,25px);font-weight:500;color:var(--primary);margin:7px 0 3px;line-height:1.1}
+.stat .v.warn{color:var(--accent)}
+.stat .d{font-size:12.8px;color:var(--ink2);line-height:1.45}
+
+/* ---------- cards / blocks ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-top:16px}
+.card.pad-sm{padding:16px 18px}
+.grid2{display:grid;gap:16px}
+@media (min-width:900px){.grid2{grid-template-columns:1fr 1fr}}
+.grid-2-1{display:grid;gap:16px}
+@media (min-width:900px){.grid-2-1{grid-template-columns:1.45fr 1fr}}
+
+.sec-head{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+.sec-head svg{color:var(--primary);flex:none}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:8px 0 0;max-width:78ch}
+
+/* ---------- charts ---------- */
+.chart-wrap{position:relative;height:300px;margin-top:14px}
+@media (min-width:768px){.chart-wrap{height:340px}}
+.note{font-size:12.4px;color:var(--muted);margin-top:10px;line-height:1.45}
+.note b{color:var(--ink2);font-weight:600}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.8px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
+.swatch.line{height:3px;border-radius:2px;width:18px}
+
+/* ---------- bench bars ---------- */
+.bench{display:grid;grid-template-columns:minmax(96px,132px) 1fr minmax(58px,auto);gap:12px;align-items:center;padding:7px 0}
+.bench-label{font-size:13.2px;color:var(--ink2)}
+.bench-track{height:17px;background:#f1ede4;border-radius:6px;overflow:hidden;position:relative}
+.bench-fill{height:100%;background:var(--primary);border-radius:6px}
+.bench-val{font-family:'JetBrains Mono',monospace;font-size:12.6px;color:var(--ink);text-align:right;white-space:nowrap}
+.bench-val small{color:var(--muted);font-size:11px}
+
+/* range (floating) bar */
+.rng{display:grid;grid-template-columns:minmax(96px,150px) 1fr minmax(74px,auto);gap:12px;align-items:center;padding:8px 0}
+.rng-track{height:17px;background:#f1ede4;border-radius:6px;position:relative}
+.rng-fill{position:absolute;top:0;height:100%;min-width:7px;background:var(--primary);border-radius:6px;opacity:.85}
+.rng-fill.alt{background:var(--accent)}
+.rng-val{font-family:'JetBrains Mono',monospace;font-size:12.4px;text-align:right;white-space:nowrap;color:var(--ink)}
+
+/* column bars */
+.cols{display:grid;gap:14px;margin-top:14px}
+@media (min-width:560px){.cols{grid-template-columns:repeat(3,1fr)}}
+.colbar{background:#faf8f3;border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.colbar .yr{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.colbar .v{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;margin:4px 0 9px;color:var(--ink);line-height:1.3}
+.colbar .track{height:9px;background:#eee8dc;border-radius:5px;overflow:hidden}
+.colbar .fill{height:100%;border-radius:5px}
+.colbar .cap{font-size:12.2px;color:var(--ink2);margin-top:9px;line-height:1.4}
+
+/* stacked bar */
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;margin-top:14px;border:1px solid var(--line)}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+.stack-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;margin-top:14px}
+@media (min-width:760px){.stack-list{grid-template-columns:repeat(3,1fr)}}
+.stack-list div{display:flex;align-items:center;gap:9px;font-size:13.2px;color:var(--ink2)}
+.stack-list b{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--ink)}
+
+/* kv */
+.kv{display:grid;grid-template-columns:104px 1fr;row-gap:9px;column-gap:16px;margin:0}
+.kv dt{color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:12.6px}
+.kv dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:13.4px;color:var(--ink)}
+.kv dd b{font-family:'JetBrains Mono',monospace;font-weight:500}
+
+/* callout */
+.callout{background:var(--primary-soft);border:1px solid rgba(47,111,94,.22);border-radius:16px;padding:16px 18px;margin-top:16px}
+.callout.warn{background:var(--accent-soft);border-color:rgba(201,123,63,.28)}
+.callout .h{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--primary);margin-bottom:7px}
+.callout.warn .h{color:#a35f27}
+.callout p{font-size:14px;color:var(--ink2);margin:0}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.3px}
+th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:11.4px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;padding:0 10px 9px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid #f1ece1;color:var(--ink2);vertical-align:top}
+td b{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:none}
+.stars{font-family:'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--primary);font-size:12.5px;white-space:nowrap}
+.stars .off{color:#ded7c7}
+.rank{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--ink);font-size:13px}
+
+/* gallery */
+.gal{display:grid;gap:16px;margin-top:18px;grid-template-columns:1fr}
+@media (min-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column}
+.gal figure:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#efeae0}
+.gal figcaption{padding:12px 14px 14px;font-size:13px;color:var(--ink2);line-height:1.45}
+.gal .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.4px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--primary);background:var(--primary-soft);border-radius:5px;padding:2px 7px;margin-bottom:7px}
+.gal .src{display:block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:11.2px;color:var(--muted);word-break:break-all}
+
+footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 64px;color:var(--muted);font-size:12.8px;line-height:1.6}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.method h2{font-size:21px;margin-bottom:14px;color:var(--ink)}
+.method-grid{display:grid;gap:16px}
+@media (min-width:860px){.method-grid{grid-template-columns:repeat(3,1fr)}}
+.method-grid h3{font-size:15px;margin-bottom:6px;color:var(--primary)}
+.method-grid p{margin:0;font-size:13.2px;line-height:1.55;color:var(--ink2)}
+footer a{color:var(--primary)}
+.srcline{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.srcline a{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;
+  padding:6px 10px;background:var(--card);transition:border-color .2s ease}
+.srcline a:hover{border-color:var(--primary);text-decoration:none}
+.herochips{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px}
+.herochips a{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;background:var(--card);color:var(--ink2);transition:border-color .2s ease}
+.herochips a:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+.herochips a.hot{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+a.cite{font-family:'JetBrains Mono',monospace;font-size:.82em;color:var(--primary);
+  background:var(--primary-soft);border-radius:5px;padding:0 4px;white-space:nowrap}
+a.cite:hover{background:var(--primary);color:#fff;text-decoration:none}
+@media print{body{background:#fff}.chart-wrap{height:280px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="eyebrow"><span>Исследование рынка</span><span class="dot"></span><span>Москва и Московская область</span><span class="dot"></span><span>2025–2026</span></div>
+  <h1>Мебель из фанеры:<br>ниша, которой нет в статистике</h1>
+  <p class="lead">Фанера не выделяется в номенклатуре Росстата — отдельного «рынка фанерной мебели» не существует. Но внутри корпусной мебели Подмосковья выросла материальная ниша на 6–13 млрд ₽ в год: кухни, стеллажи, лестницы, антресоли, детские и HoReCa-изделия, где фанера — видимый материал конструкции. Ниже — вся числовая база отчёта, пересобранная в графики, и 15 визуально проверенных фотографий реальных изделий.</p>
+  <div class="metaline">
+    <span><b>622</b> записей в логе источников</span>
+    <span><b>512</b> ссылок на <b>213</b> источников в отчёте</span>
+    <span><b>491</b> фото отобрано, <b>15</b> прошли визуальную проверку</span>
+    <span>база: <b>REPORT.md</b></span>
+  </div>
+  <div class="herochips">
+    <a class="hot" href="report.html">Основной отчёт — HTML</a>
+    <a href="sources.html">Лог источников — HTML</a>
+    <a href="plan.html">План исследования — HTML</a>
+    <a href="REPORT.md">REPORT.md</a>
+    <a href="SOURCES_LOG.md">SOURCES_LOG.md</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Оценка ниши, Москва + МО</div>
+      <div class="v">6–13 млрд ₽/год</div>
+      <div class="d">Розничный рынок изделий, где фанера — основной видимый материал. Сходится двумя независимыми методами: сверху вниз и снизу вверх. <b>Модельная оценка.</b></div>
+    </div>
+    <div class="stat">
+      <div class="k">Выпуск мебели в МО, 2025</div>
+      <div class="v">+64,9 %</div>
+      <div class="d">Самый быстрый сектор промышленности региона — на фоне падения российского выпуска мебели на 6,9 %. <a class="cite" href="report.html#src-535">535</a></div>
+    </div>
+    <div class="stat">
+      <div class="k">Производство фанеры РФ, 2025</div>
+      <div class="v warn">−5,8 %</div>
+      <div class="d">До 3,2 млн м³ при загрузке мощностей 52–56 %. Сырьё дешевеет — и не является узким местом ни для кого. <a class="cite" href="report.html#src-43">43</a>, <a class="cite" href="report.html#cite-562">562</a></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. ДИНАМИКА МО ============ -->
+<section id="dynamics">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+    <h2>Подмосковье: фабрика столицы на пике</h2>
+  </div>
+  <p class="sec-sub">Главный количественный тренд рынка. Помесячная динамика показывает, что рост 2025 года — не разовый эффект, а устойчивая траектория. При этом весь прирост даёт мягкая мебель и B2B, а не корпусная ниша, ради которой сделан этот отчёт.</p>
+
+  <div class="card">
+    <h3>Выпуск мебели в МО, 2025: помесячная динамика</h3>
+    <div class="chart-wrap"><canvas id="chart-mo"></canvas></div>
+    <div class="legend">
+      <span><i class="swatch line" style="background:#2f6f5e"></i> Прирост к предыдущему периоду, %</span>
+      <span><i class="swatch line" style="background:#c97b3f"></i> ИПП за период, % к прошлому году</span>
+    </div>
+    <p class="note">Источники: Мосстат, публикации по периодам 2025 г. <a class="cite" href="report.html#src-535">535</a>–<a class="cite" href="report.html#src-544">544</a>. Прирост — в текущих ценах; ИПП — индекс промышленного производства, 100 % = уровень предыдущего года.</p>
+    <div id="mo-fallback" style="display:none;margin-top:12px">
+      <table><thead><tr><th>Период 2025</th><th>Прирост, %</th><th>ИПП, %</th></tr></thead><tbody>
+        <tr><td>I квартал</td><td>+23,8</td><td>105,2</td></tr><tr><td>январь–апрель</td><td>+47,4</td><td>106,6</td></tr>
+        <tr><td>январь–май</td><td>+51,2</td><td>106,8</td></tr><tr><td>январь–июнь</td><td>+46,6</td><td>107,0</td></tr>
+        <tr><td>январь–июль</td><td>+46,7</td><td>104,5</td></tr><tr><td>январь–август</td><td>+43,8</td><td>103,5</td></tr>
+        <tr><td>январь–сентябрь</td><td>+48,1</td><td>103,2</td></tr><tr><td>январь–октябрь</td><td>+51,3</td><td>103,0</td></tr>
+        <tr><td>январь–ноябрь</td><td>+59,2</td><td>102,5</td></tr><tr><td>2025 год</td><td><b>+64,9</b></td><td>105,5</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="grid-2-1">
+    <div class="card">
+      <h3>Абсолютный выпуск и структура: рост идёт мимо корпусной мебели</h3>
+      <div class="cols">
+        <div class="colbar">
+          <div class="yr">2022</div>
+          <div class="v">51 090,2 млн ₽</div>
+          <div class="track"><div class="fill" style="width:75.7%;background:#2f6f5e;opacity:.55"></div></div>
+          <div class="cap">Шкафов кухонных, спальни, столовой, гостиной: <b class="mono">218 619 шт.</b></div>
+        </div>
+        <div class="colbar">
+          <div class="yr">2023</div>
+          <div class="v">57 347,6 млн ₽</div>
+          <div class="track"><div class="fill" style="width:85.0%;background:#2f6f5e;opacity:.75"></div></div>
+          <div class="cap">Шкафов кухонных, спальни, столовой, гостиной: <b class="mono">217 244 шт.</b></div>
+        </div>
+        <div class="colbar">
+          <div class="yr">2024</div>
+          <div class="v">67 499,3 млн ₽</div>
+          <div class="track"><div class="fill" style="width:100%;background:#2f6f5e"></div></div>
+          <div class="cap">Шкафов кухонных, спальни, столовой, гостиной: <b class="mono">47 068 шт.</b> — падение в 4,5 раза</div>
+        </div>
+      </div>
+      <h3 style="margin-top:20px">Доля мебели в обрабатывающем производстве МО</h3>
+      <div style="margin-top:10px">
+        <div class="bench">
+          <span class="bench-label">2022</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%"></div></div>
+          <span class="bench-val">1,7 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">2023</span>
+          <div class="bench-track"><div class="bench-fill" style="width:94.1%"></div></div>
+          <span class="bench-val">1,6 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">2024</span>
+          <div class="bench-track"><div class="bench-fill" style="width:88.2%;background:#c97b3f"></div></div>
+          <span class="bench-val">1,5 %</span>
+        </div>
+      </div>
+      <p class="note">Выпуск мебели в МО вырос в 4,7 раза за 2022-2024, а выпуск корпусных шкафов упал в 4,5 раза. Источник: Мосстат, «Московская область в цифрах 2024» <a class="cite" href="report.html#src-546">546</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Что это значит для ниши</h3>
+      <div class="callout">
+        <div class="h">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+          Вывод
+        </div>
+        <p>Рост Подмосковья — это перенос мощностей в мягкую мебель и B2B, а не органический рост корпусной ниши. Прямых конкурентов в фанерной корпусной мебели среди крупного капитала региона нет — и именно поэтому ниша свободна.</p>
+      </div>
+      <dl class="kv" style="margin-top:16px">
+        <dt>Выпуск мебели РФ, 2025</dt><dd><b>−6,9 %</b> — индекс 93,1 % <a class="cite" href="report.html#src-532">532</a></dd>
+        <dt>Мягкая мебель МО</dt><dd>диванов с деревянным каркасом <b>497 482 шт.</b> в 2024 г. <a class="cite" href="report.html#src-546">546</a></dd>
+        <dt>Столы кухонные/столовые МО</dt><dd><b>71 324 шт.</b> в 2024 г. <a class="cite" href="report.html#src-546">546</a></dd>
+        <dt>Крупные игроки МО</dt><dd>МСК-1 11,1, Галактика 9,7, «Живые Диваны» 9,5 млрд ₽ — все в мягкой мебели <a class="cite" href="report.html#src-551">551</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. РОССИЙСКИЙ РЫНОК ============ -->
+<section id="russia">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 3 5-7"/></svg>
+    <h2>Рынок зрелый, но сменивший форму</h2>
+  </div>
+  <p class="sec-sub">Натуральный объём российского рынка мебели сокращается десятилетие, но канал продаж мигрирует в онлайн. Для ниши «мебель на заказ» это структурно важнее, чем падение оборота.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Миграция канала продаж</h3>
+      <div style="margin-top:14px">
+        <div class="bench">
+          <span class="bench-label">Онлайн, 2016</span>
+          <div class="bench-track"><div class="bench-fill" style="width:25.8%"></div></div>
+          <span class="bench-val">8 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Онлайн, 2024</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%"></div></div>
+          <span class="bench-val">31 %</span>
+        </div>
+        <div class="bench" style="margin-top:6px">
+          <span class="bench-label">Магазинов, ноя 2016</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%;background:#c97b3f"></div></div>
+          <span class="bench-val">16 435</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Магазинов, фев 2025</span>
+          <div class="bench-track"><div class="bench-fill" style="width:82.6%;background:#c97b3f"></div></div>
+          <span class="bench-val">13 569</span>
+        </div>
+      </div>
+      <p class="note">Доля интернет-магазинов выросла с 8 % (2016) до 31 % (2024); физическая сеть сжалась с 16 435 до 13 569 магазинов — рекордное выбытие за 2024–2025 гг. Источник: РБК Исследования, «Мебельный ретейл России 2025» <a class="cite" href="report.html#src-512">512</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Прогноз розничных продаж мебели РФ</h3>
+      <div class="cols cols2">
+        <div class="colbar">
+          <div class="yr">2025, прогноз</div>
+          <div class="v">593 млрд ₽</div>
+          <div class="track"><div class="fill" style="width:90.4%;background:#c97b3f;opacity:.8"></div></div>
+          <div class="cap">Базовый сценарий, сопоставимые цены</div>
+        </div>
+        <div class="colbar">
+          <div class="yr">2026, прогноз</div>
+          <div class="v">621 млрд ₽</div>
+          <div class="track"><div class="fill" style="width:94.7%;background:#c97b3f"></div></div>
+          <div class="cap">Базовый сценарий, сопоставимые цены</div>
+        </div>
+        <div class="colbar">
+          <div class="yr">2027, прогноз</div>
+          <div class="v">656 млрд ₽</div>
+          <div class="track"><div class="fill" style="width:100%;background:#c97b3f"></div></div>
+          <div class="cap">Базовый сценарий, сопоставимые цены</div>
+        </div>
+        <div class="colbar">
+          <div class="yr">2024, факт</div>
+          <div class="v">581 млрд ₽</div>
+          <div class="track"><div class="fill" style="width:88.6%;background:#2f6f5e"></div></div>
+          <div class="cap">Текущие цены; 88 % от уровня 2021 г. и ≈75 % от 2014 г.</div>
+        </div>
+      </div>
+      <p class="note">Источник: РБК Исследования <a class="cite" href="report.html#src-512">512</a>. Факт 2024 г. приведён в текущих ценах, прогноз — в сопоставимых; 121 млрд ₽ — продажи 1 кв. 2025 г.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Московский рынок: три несовместимые оценки — и рабочая</h3>
+    <p style="font-size:14px;color:var(--ink2);margin-top:8px">Расхождение в 4–5 раз между оценками объясняется охватом, а не ошибкой. От него зависит любой расчёт ниши, поэтому в отчёте разрыв разобран отдельно (приложение Б).</p>
+    <div style="margin-top:14px">
+      <div class="bench">
+        <span class="bench-label">ОКВЭД 47.59</span>
+        <div class="bench-track"><div class="bench-fill" style="width:22.0%;background:#c97b3f"></div></div>
+        <span class="bench-val">59,2 млрд ₽</span>
+      </div>
+      <div class="bench">
+        <span class="bench-label">«Рынок мебели»</span>
+        <div class="bench-track"><div class="bench-fill" style="width:53.9%"></div></div>
+        <span class="bench-val">145,3 млрд ₽</span>
+      </div>
+      <div class="bench">
+        <span class="bench-label">Ритейл + товары для дома</span>
+        <div class="bench-track"><div class="bench-fill" style="width:100%"></div></div>
+        <span class="bench-val">269,8 млрд ₽</span>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <div class="h">Рабочая оценка</div>
+      <p>Розничный рынок мебели <b>Москвы и МО — 225–280 млрд ₽ в год</b> (среднее значение модели ≈250 млрд ₽). Расчёт ведётся от производства, чтобы не зависеть от методологического спора 59,2 / 145,3 / 269,8 млрд ₽. Источники: INRESEARCH <a class="cite" href="report.html#cite-10">10</a>, mat-labs, Мосстат <a class="cite" href="report.html#cite-10">10</a>; модельная оценка.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. МАРКЕТПЛЕЙСЫ ============ -->
+<section id="marketplaces">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+    <h2>Маркетплейсы: рост есть, но ядром они не стали</h2>
+  </div>
+  <p class="sec-sub">Продажи мебели на Wildberries, Ozon и Яндекс Маркете выросли ×1,7 в деньгах за 2025 год. При этом сами исследователи отмечают: для крупных комплектов мебели маркетплейсы пока не стали основным каналом.</p>
+
+  <div class="grid-2-1">
+    <div class="card">
+      <h3>Структура мебели на маркетплейсах</h3>
+      <div class="stack">
+        <div style="width:45.5%;background:#2f6f5e">45,5</div>
+        <div style="width:20.0%;background:#3f8c77">20,0</div>
+        <div style="width:15.2%;background:#5aa695">15,2</div>
+        <div style="width:6.2%;background:#c97b3f">6,2</div>
+        <div style="width:3.5%;background:#d99a68"></div>
+        <div style="width:9.6%;background:#a9a396"></div>
+      </div>
+      <div class="stack-list">
+        <div><i class="swatch" style="background:#2f6f5e"></i> Корпусная мебель <b>45,5 %</b></div>
+        <div><i class="swatch" style="background:#3f8c77"></i> Кухонная мебель <b>20,0 %</b></div>
+        <div><i class="swatch" style="background:#5aa695"></i> Мягкая мебель <b>15,2 %</b></div>
+        <div><i class="swatch" style="background:#c97b3f"></i> Столы и стулья <b>6,2 %</b></div>
+        <div><i class="swatch" style="background:#d99a68"></i> Садовая мебель и качели <b>3,5 %</b></div>
+        <div><i class="swatch" style="background:#a9a396"></i> Прочие <b>9,6 %</b></div>
+      </div>
+      <p class="note">Источник: РБК Исследования по данным MPSTATS <a class="cite" href="report.html#src-249">249</a>. Корпусная и кухонная мебель — вместе 65,5 % рынка площадок; это и есть прямая адресация фанерной ниши.</p>
+      <h3 style="margin-top:22px">Комиссии площадок: цена входа в канал</h3>
+      <div style="margin-top:12px">
+        <div class="bench">
+          <span class="bench-label">Ozon</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%;background:#c97b3f"></div></div>
+          <span class="bench-val">14–35 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Wildberries</span>
+          <div class="bench-track"><div class="bench-fill" style="width:62.9%;background:#c97b3f"></div></div>
+          <span class="bench-val">16–22 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">WB, кукольные домики FBO</span>
+          <div class="bench-track"><div class="bench-fill" style="width:95.7%;background:#c97b3f;opacity:.55"></div></div>
+          <span class="bench-val">33,5 %</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">WB, кукольные домики FBS</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%;background:#c97b3f;opacity:.4"></div></div>
+          <span class="bench-val">38 %</span>
+        </div>
+      </div>
+      <p class="note">Источники: <a class="cite" href="report.html#src-253">253</a>, <a class="cite" href="report.html#src-168">168</a>. При марже игровой кухни 37,9 % после комиссии 22 % <a class="cite" href="report.html#cite-344">344</a> рост комиссии на 5 п.п. съедает четверть валовой прибыли. Доставка FBO КГТ по Москве ≈900 ₽, FBS курьером — 1 000 ₽ выезд + 700 ₽ логистика + 5,5 % последняя миля <a class="cite" href="report.html#src-253">253</a>.</p>
+      <div class="callout warn" style="margin-top:14px">
+        <div class="h">2026: совокупная нагрузка площадок — до 46 %</div>
+        <p>По отзывам участников рынка в 2026 году комиссии и прочие скрытые расходы маркетплейсов — логистика и хранение, продвижение внутри площадки, скидки и возвраты, эквайринг и документооборот — в сумме дают <b>46 % от цены продажи</b>. Производитель получает ≈54 %, то есть на каждый <b>1 ₽ «чистыми»</b> нужно продать на ≈<b>1,8 ₽</b>: мультипликатор 1,8, работа условно без прибыли. <i>Прокси: экспертная оценка участников рынка, публичной статистики за 2026 год нет.</i> Сверка с моделями отчёта: маржа 58 % у стеллажа <a class="cite" href="report.html#cite-342">342</a> и ≈59,9 % до комиссии у игровой кухни (37,9 % уже после 22 %) <a class="cite" href="report.html#cite-344">344</a> схлопывается при 46 % расходов до ≈12–14 %, а со скидками площадки, платным продвижением и возвратами — в ноль. <b>Маркетплейс остаётся наполнением мощности, а не источником маржи.</b></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Динамика продаж, 2025</h3>
+      <div class="cols cols2">
+        <div class="colbar"><div class="yr">В деньгах</div><div class="v">×1,7</div><div class="cap">рост продаж мебели</div></div>
+        <div class="colbar"><div class="yr">В штуках</div><div class="v">×1,5</div><div class="cap">рост продаж мебели</div></div>
+        <div class="colbar"><div class="yr">Средний чек</div><div class="v">+16 %</div><div class="cap">рост среднего чека</div></div>
+        <div class="colbar"><div class="yr">Средняя цена</div><div class="v">−0,6 %</div><div class="cap">изменение средней цены</div></div>
+      </div>
+      <div class="callout warn" style="margin-top:14px">
+        <div class="h">Окно в нише кукольных домиков</div>
+        <p>На Wildberries — 1 139 товаров, 288 продавцов, 27 680 отзывов, медиана цены 2 848 ₽. <b>96 % карточек без отзывов</b>, при этом 10 брендов концентрируют 88 % отзывов: ниша перенасыщена пустыми карточками, но не брендирована. <a class="cite" href="report.html#src-168">168</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. СЫРЬЁ ============ -->
+<section id="raw">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+    <h2>Сырьё дешевеет — и это меняет стратегию</h2>
+  </div>
+  <p class="sec-sub">Фанерная отрасль России в кризисе: производство падает, мощности загружены наполовину, цены снижаются. Для мебельщика это означает доступное сырьё при слабой переговорной позиции поставщика — конфигурация, редкая для 2024–2026 годов.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Цена сырья: фанера против ДСП</h3>
+      <div style="margin-top:14px">
+        <div class="bench">
+          <span class="bench-label">Фанера</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%"></div></div>
+          <span class="bench-val">33,89 тыс ₽/м³ <small>−9,24 % г/г</small></span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">ДСП</span>
+          <div class="bench-track"><div class="bench-fill" style="width:57.1%;background:#c97b3f"></div></div>
+          <span class="bench-val">19,34 тыс ₽/м³ <small>+2,55 % г/г</small></span>
+        </div>
+      </div>
+      <dl class="kv" style="margin-top:16px">
+        <dt>Фанера 4×8, 18 мм</dt><dd><b>32 200–35 700 ₽/м³</b> FCA, <b>−11–12 %</b> за 10 месяцев 2025 <a class="cite" href="report.html#src-43">43</a></dd>
+        <dt>Цена листа 18 мм ½Ш2</dt><dd>≈ <b>3 200 ₽</b> <a class="cite" href="report.html#src-47">47</a></dd>
+        <dt>Фанера в изделии</dt><dd><b>10–15 %</b> выручки; 40–50 % уходит на фасады и фурнитуру <a class="cite" href="report.html#cite-344">344</a>, <a class="cite" href="report.html#cite-346">346</a></dd>
+        <dt>Потребление ниши</dt><dd><b>20–40 тыс. м³/год</b> (оценка на 2025–2026 гг.) — 10–20 полных 40-футовых контейнеров в неделю (≈40 м³ в контейнере), но лишь <b>2–4 %</b> мощностей СВЕЗЫ</dd>
+      </dl>
+      <p class="note">Цены — средние по рынку РФ, 2025 г. Источники: <a class="cite" href="report.html#src-43">43</a>, <a class="cite" href="report.html#src-44">44</a>, <a class="cite" href="report.html#src-47">47</a>, <a class="cite" href="report.html#cite-562">562</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Мощности против спроса: избыточность сырьевой базы</h3>
+      <div style="margin-top:16px">
+        <div class="bench">
+          <span class="bench-label">Мощности</span>
+          <div class="bench-track"><div class="bench-fill" style="width:100%;background:#a9a396"></div></div>
+          <span class="bench-val">6,2 млн м³</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Спрос</span>
+          <div class="bench-track"><div class="bench-fill" style="width:58.1%"></div></div>
+          <span class="bench-val">3,6 млн м³</span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Производство, 2025</span>
+          <div class="bench-track"><div class="bench-fill" style="width:51.6%;background:#c97b3f"></div></div>
+          <span class="bench-val">3,2 млн м³ <small>−5,8 %</small></span>
+        </div>
+        <div class="bench">
+          <span class="bench-label">Внутренний рынок</span>
+          <div class="bench-track"><div class="bench-fill" style="width:27.4%;background:#c97b3f;opacity:.6"></div></div>
+          <span class="bench-val">≈1,7 млн м³</span>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:16px">
+        <div class="h">Стратегический вывод</div>
+        <p>Переговорной силы по сырью не достичь: 20–40 тыс. м³/год (оценка на 2025–2026 гг.) — это 10–20 полных 40-футовых контейнеров в неделю, но лишь <b>2–4 %</b> мощностей СВЕЗЫ (&gt;960 тыс. м³/год). <b>Продавать нужно дороже — за счёт дизайна, сервиса, сроков и сертификации, а не за счёт цены листа.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Сырьевой пояс Московского региона</h3>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <dl class="kv">
+          <dt>Фанера в МО</dt><dd>ни одного крупного фанерного комбината: СВЕЗА, Илим Братск, СФЗ Сыктывкар, UPG Жешарт, ЧФМК, STARWOOD-NN — все вне Подмосковья <a class="cite" href="report.html#src-563">563</a>, <a class="cite" href="report.html#cite-564">564</a></dd>
+          <dt>Переработка в МО</dt><dd><b>2 025,6 тыс. усл. м³ ДСП</b> (2024) — ≈17 % российского выпуска <a class="cite" href="report.html#src-547">547</a></dd>
+          <dt>Переработка фанеры</dt><dd>ХК «Корус», Красногорск — <b>ФСФ, ФБС-1, авиационная БС-1</b> <a class="cite" href="report.html#src-557">557</a>; ЧПУ-раскрой, фрезеровка и кромление фанеры <b>4–21 мм</b> с HPL-ламинацией в Лыткарино, Балашихе, Люберцах и Москве <a class="cite" href="report.html#cite-147">147</a>–<a class="cite" href="report.html#cite-152">152</a>. Листовой материал перерабатывается — но фанерных комбинатов в регионе нет</dd>
+        </dl>
+      </div>
+      <div>
+        <dl class="kv">
+          <dt>Кроношпан, Егорьевск</dt><dd>200 га, 600 чел.; ДСП 65 000 м³/мес, МДФ и ХДФ 32 000 м³/мес, ламинация 2,5 млн м²/мес <a class="cite" href="report.html#src-556">556</a>, <a class="cite" href="report.html#src-557">557</a></dd>
+          <dt>Фрезеровка в регионе</dt><dd>Лыткарино, Балашиха, Люберцы, Москва — ЧПУ-раскрой фанеры 4–21 мм <a class="cite" href="report.html#cite-147">147</a>–<a class="cite" href="report.html#cite-152">152</a></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Подмосковье — логистически выгодная площадка для переработки, а не для добычи сырья <a class="cite" href="report.html#cite-562">562</a>. Конкурентное преимущество нельзя строить на цене листа.</p>
+  </div>
+</section>
+
+<!-- ============ 5. ОБЪЁМ НИШИ ============ -->
+<section id="volume">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>
+    <h2>Объём ниши: два метода сошлись</h2>
+  </div>
+  <p class="sec-sub">Главная расчётная величина отчёта. Проверялась двумя независимыми способами: сверху вниз от розничного рынка мебели и снизу вверх от физического объёма фанеры. Оба дали пересекающийся коридор.</p>
+
+  <div class="card">
+    <h3>TAM · SAM · SOM — Москва и МО, 2025–2026</h3>
+    <div style="margin-top:16px">
+      <div class="rng">
+        <span class="bench-label">TAM — весь рынок<br><small style="color:var(--muted)">изделия с фанерой</small></span>
+        <div class="rng-track"><div class="rng-fill" style="left:79.55%;width:10.78%;background:"></div></div>
+        <span class="rng-val">6–13 млрд ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">SAM — доступные каналы<br><small style="color:var(--muted)">без тендеров и HoReCa</small></span>
+        <div class="rng-track"><div class="rng-fill" style="left:67.34%;width:12.21%;background:#3f8c77"></div></div>
+        <span class="rng-val">2,5–6 млрд ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">SOM — 1 год<br><small style="color:var(--muted)">1–3 % SAM</small></span>
+        <div class="rng-track"><div class="rng-fill" style="left:3.11%;width:27.53%;background:#c97b3f"></div></div>
+        <span class="rng-val">25–180 млн ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">SOM — 3 года<br><small style="color:var(--muted)">4–8 % SAM + сертификат</small></span>
+        <div class="rng-track"><div class="rng-fill" style="left:22.45%;width:21.88%;background:#c97b3f"></div></div>
+        <span class="rng-val">100–480 млн ₽</span>
+      </div>
+    </div>
+    <p class="note">Шкала логарифмическая, от 20 млн до 26 млрд ₽. Все значения — <b>модельная оценка</b>: каждое допущение раскрыто в разделе 3 отчёта (метод A — сверху вниз, метод B — снизу вверх). Реалистичная доля 1–3 % SAM в первый год при запуске с собственным производством в МО; 4–8 % — при наличии сертификата ТР ЕАЭС и портфолио B2B.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Метод A — сверху вниз</h3>
+      <dl class="kv" style="margin-top:12px">
+        <dt>A1</dt><dd>Розничные продажи мебели РФ, 2025 — <b>750 млрд ₽</b> <a class="cite" href="report.html#src-1">1</a></dd>
+        <dt>A2</dt><dd>Доля Москвы и МО — <b>30–37 %</b></dd>
+        <dt>A3</dt><dd>Рынок Москва + МО — <b>225–280 млрд ₽</b></dd>
+        <dt>A4</dt><dd>Фанера как основной видимый материал — <b>1,5–3,0 %</b></dd>
+        <dt>A5–A7</dt><dd>Слои A + B + C: мебель 3,4–8,4, детские и ДСК 1,5–3,0, смежное 0,5–1,5 млрд ₽</dd>
+        <dt>A8</dt><dd><b>5,5–12,9 млрд ₽ → рабочая оценка 6–13 млрд ₽</b></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Метод B — снизу вверх</h3>
+      <dl class="kv" style="margin-top:12px">
+        <dt>B1</dt><dd>Внутренний рынок фанеры РФ — <b>≈1,7 млн м³</b> <a class="cite" href="report.html#src-44">44</a></dd>
+        <dt>B2–B3</dt><dd>Мебель в потреблении — 25–35 % → <b>0,42–0,60 млн м³</b></dd>
+        <dt>B4–B5</dt><dd>Цена 35–50 тыс ₽/м³ → <b>15–30 млрд ₽</b> фанеры в мебели РФ</dd>
+        <dt>B6–B7</dt><dd>Фанера как основной материал 40–60 % → <b>6–18 млрд ₽</b></dd>
+        <dt>B8–B10</dt><dd>Москва и МО 30–37 % → слой A <b>1,8–6,7 млрд ₽</b>, слои B и C — <b>4–12 млрд ₽</b></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. СЕГМЕНТЫ ============ -->
+<section id="segments">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+    <h2>Восемь сегментов: где вход дешевле</h2>
+  </div>
+  <p class="sec-sub">Скоринг по четырём критериям: размер сегмента, маржа, барьер входа (обратная шкала — больше звёзд = ниже барьер) и доступность канала. Первый сегмент — единственный с максимумом по всем критериям.</p>
+
+  <div class="card" style="overflow-x:auto">
+    <table style="min-width:620px">
+      <thead><tr><th style="width:38px">#</th><th>Сегмент</th><th>Размер</th><th>Маржа</th><th>Барьер</th><th>Канал</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><b>Фанерные стеллажи и системы хранения</b></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★★</span></td></tr>
+        <tr><td class="rank">2</td><td><b>HoReCa-мебель и торговое оборудование</b></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★<span class="off">★★</span></span></td></tr>
+        <tr><td class="rank">3</td><td><b>Сертифицированные МАФ (муниципальный канал)</b></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★<span class="off">★★★</span></span></td><td><span class="stars">★★★★</span></td></tr>
+        <tr><td class="rank">4</td><td><b>Конструкторы и игровые комплексы для маркетплейсов</b></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★★</span></td></tr>
+        <tr><td class="rank">5</td><td><b>Домашние спортивные комплексы</b></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★</span></td></tr>
+        <tr><td class="rank">6</td><td><b>Кухни из фанеры на заказ</b></td><td><span class="stars">★★★<span class="off">★★</span></span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★★★</span></td><td><span class="stars">★★<span class="off">★★★</span></span></td></tr>
+        <tr><td class="rank">7</td><td><b>Кукольные домики и кукольная мебель</b></td><td><span class="stars">★★<span class="off">★★★</span></span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★★★</span></td></tr>
+        <tr><td class="rank">8</td><td><b>Складочные стеллажи с фанерным настилом</b></td><td><span class="stars">★★<span class="off">★★★</span></span></td><td><span class="stars">★★<span class="off">★★★</span></span></td><td><span class="stars">★★★★★</span></td><td><span class="stars">★★★<span class="off">★★</span></span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Шкала «Барьер» инвертирована: 5 звёзд = низкий барьер входа. Обоснования по каждому сегменту — в разделе 6.1 отчёта. Стеллажи поднялись в оценке из-за подтверждённой доли фанеры в себестоимости малых изделий и низкой конкуренции в B2B; МАФ — из-за масштаба муниципальных закупок (56 879 единиц МАФ в Москве <a class="cite" href="report.html#cite-397">397</a>, 712+738 площадок в МО <a class="cite" href="report.html#cite-416">416</a>).</p>
+  </div>
+</section>
+
+<!-- ============ 7. РИСКИ ============ -->
+<section id="risks">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <h2>Матрица рисков</h2>
+  </div>
+  <p class="sec-sub">Десять рисков по вероятности и влиянию. Приоритет 1 — самый критичный: фурнитура и сертификация детской линейки. Оба в правом верхнем углу и бьют одновременно по себестоимости и по доступу к муниципальному каналу.</p>
+
+  <div class="card">
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 720 400" style="width:100%;min-width:540px;height:auto;display:block" role="img" aria-label="Матрица рисков: вероятность и влияние">
+        <defs>
+          <linearGradient id="rgrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2f6f5e" stop-opacity=".07"/>
+            <stop offset="100%" stop-color="#c97b3f" stop-opacity=".10"/>
+          </linearGradient>
+        </defs>
+        <rect x="92" y="28" width="580" height="300" rx="10" fill="url(#rgrad)" stroke="#e9e3d6"/>
+        <line x1="282" y1="28" x2="282" y2="328" stroke="#e9e3d6" stroke-dasharray="4 4"/>
+        <line x1="472" y1="28" x2="472" y2="328" stroke="#e9e3d6" stroke-dasharray="4 4"/>
+        <line x1="92" y1="128" x2="672" y2="128" stroke="#e9e3d6" stroke-dasharray="4 4"/>
+        <line x1="92" y1="228" x2="672" y2="228" stroke="#e9e3d6" stroke-dasharray="4 4"/>
+        <text x="382" y="352" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#7c7a72">Влияние →</text>
+        <text x="72" y="182" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#7c7a72" transform="rotate(-90 72 182)">Вероятность →</text>
+        <text x="187" y="346" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">низкое</text>
+        <text x="377" y="346" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">среднее</text>
+        <text x="567" y="346" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">высокое</text>
+        <text x="84" y="296" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">низкая</text>
+        <text x="84" y="196" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">средняя</text>
+        <text x="84" y="96" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" fill="#7c7a72">высокая</text>
+        <!-- dots -->
+        <g font-family="JetBrains Mono,monospace" font-size="12" font-weight="500" text-anchor="middle">
+          <circle cx="596" cy="66" r="16" fill="#2f6f5e"/><text x="596" y="70" fill="#fff">1</text>
+          <circle cx="632" cy="104" r="16" fill="#2f6f5e"/><text x="632" y="108" fill="#fff">2</text>
+          <circle cx="578" cy="160" r="16" fill="#4d8f7c"/><text x="578" y="164" fill="#fff">3</text>
+          <circle cx="556" cy="250" r="16" fill="#8aa79a"/><text x="556" y="254" fill="#fff">4</text>
+          <circle cx="392" cy="182" r="16" fill="#c97b3f"/><text x="392" y="186" fill="#fff">5</text>
+          <circle cx="352" cy="66" r="16" fill="#c97b3f"/><text x="352" y="70" fill="#fff">6</text>
+          <circle cx="168" cy="182" r="16" fill="#a9a396"/><text x="168" y="186" fill="#fff">7</text>
+          <circle cx="410" cy="268" r="16" fill="#a9a396"/><text x="410" y="272" fill="#fff">8</text>
+          <circle cx="360" cy="292" r="16" fill="#a9a396"/><text x="360" y="296" fill="#fff">9</text>
+          <circle cx="160" cy="60" r="16" fill="#c97b3f"/><text x="160" y="64" fill="#fff">10</text>
+        </g>
+      </svg>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <dl class="kv">
+          <dt><b style="color:var(--primary)">1</b> Фурнитура</dt><dd>Санкции, цены, качество замещения — высокая вероятность, высокое влияние</dd>
+          <dt><b style="color:var(--primary)">2</b> Сертификация</dt><dd>Детская и игровая линейка — высокая, высокое</dd>
+          <dt><b style="color:var(--primary)">3</b> Маржа</dt><dd>Низкая маржа при высокой доле фурнитуры — высокая, среднее</dd>
+          <dt><b style="color:var(--primary)">4</b> Сезонность</dt><dd>ДСК и уличные площадки — высокая, низкое–среднее</dd>
+          <dt><b style="color:var(--primary)">5</b> Тарифы КГТ</dt><dd>Рост тарифов маркетплейсов — средняя, среднее</dd>
+        </dl>
+      </div>
+      <div>
+        <dl class="kv">
+          <dt><b style="color:var(--primary)">6</b> Реновация</dt><dd>Замедление реновации и бюджетов благоустройства — средняя, высокое</dd>
+          <dt><b style="color:var(--primary)">7</b> Маркировка</dt><dd>«Честный знак» — низкая, среднее</dd>
+          <dt><b style="color:var(--primary)">8</b> Кадры</dt><dd>Дефицит кадров в МО — средняя, низкое</dd>
+          <dt><b style="color:var(--primary)">9</b> Карбамид</dt><dd>Рост цен на фанеру — средняя, низкое</dd>
+          <dt><b style="color:var(--primary)">10</b> Выход капитала</dt><dd>Уход крупных производителей из ниши — низкая, высокое</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Источник: сводная матрица рисков, раздел 5.7 отчёта. Комиссии Ozon 14–35 % и WB 16–22 % <a class="cite" href="report.html#src-253">253</a>; при марже 37,9 % после комиссии 22 % у игровой кухни <a class="cite" href="report.html#cite-344">344</a> рост комиссии на 5 п.п. съедает четверть валовой прибыли.</p>
+  </div>
+</section>
+
+<!-- ============ 8. ПРОГНОЗ ============ -->
+<section id="forecast">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <h2>Прогноз на 2027–2029</h2>
+  </div>
+  <p class="sec-sub">Три сценария объёма ниши и посегментный прогноз роста. Ключевое условие базового сценария — сохранение муниципальных бюджетов на благоустройство.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Сценарии объёма ниши, млрд ₽ в год</h3>
+      <div style="margin-top:16px">
+        <div class="rng">
+          <span class="bench-label">Пессимистичный</span>
+          <div class="rng-track"><div class="rng-fill alt" style="left:17.3%;width:17.3%;opacity:.75"></div></div>
+          <span class="rng-val">4,5–9</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">Базовый</span>
+          <div class="rng-track"><div class="rng-fill" style="left:26.9%;width:26.9%"></div></div>
+          <span class="rng-val">7–14</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">Оптимистичный</span>
+          <div class="rng-track"><div class="rng-fill" style="left:61.5%;width:38.5%;background:#c97b3f"></div></div>
+          <span class="rng-val">16–26</span>
+        </div>
+      </div>
+      <p class="note">Шкала 0–26 млрд ₽. Модельная оценка. Пессимистичный: ставка выше текущей, реновация замедляется, бюджеты режутся, фанера дорожает на 15 %+ из-за карбамида <a class="cite" href="report.html#src-1">1</a>. Оптимистичный: регуляторное ужесточение закрывает нишу несертифицированным игрокам, муниципальные программы продлены — прирост дают сертифицированные МАФ и HoReCa.</p>
+    </div>
+
+    <div class="card">
+      <h3>Прогноз роста по сегментам, 3 года (базовый сценарий)</h3>
+      <div style="margin-top:16px">
+        <div class="rng">
+          <span class="bench-label">Сертифицированные МАФ</span>
+          <div class="rng-track"><div class="rng-fill" style="left:60%;width:20%"></div></div>
+          <span class="rng-val">+30–50 %</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">Фанерные стеллажи</span>
+          <div class="rng-track"><div class="rng-fill" style="left:50%;width:15%"></div></div>
+          <span class="rng-val">+25–40 %</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">HoReCa-мебель</span>
+          <div class="rng-track"><div class="rng-fill" style="left:30%;width:10%"></div></div>
+          <span class="rng-val">+15–25 %</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">Домашние ДСК</span>
+          <div class="rng-track"><div class="rng-fill" style="left:20%;width:10%"></div></div>
+          <span class="rng-val">+10–20 %</span>
+        </div>
+        <div class="rng">
+          <span class="bench-label">Кухни на заказ</span>
+          <div class="rng-track"><div class="rng-fill" style="left:10%;width:10%"></div></div>
+          <span class="rng-val">+5–15 %</span>
+        </div>
+      </div>
+      <p class="note">Шкала 0–50 %. Источники: <a class="cite" href="report.html#cite-397">397</a>, <a class="cite" href="report.html#cite-416">416</a>, <a class="cite" href="report.html#cite-527">527</a>, <a class="cite" href="report.html#src-529">529</a> и модельные допущения отчёта. Деревянные стеллажи в офисном сегменте сокращаются (−17,2 % шт.) в пользу металла <a class="cite" href="report.html#cite-527">527</a> — фанера выигрывает в нише «дизайн + малый вес».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. ЦЕНЫ ============ -->
+<section id="prices">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 17v-5"/><path d="M9 10.5h6"/><path d="M12 7a5 5 0 0 0 0 10"/></svg>
+    <h2>Ценовые ориентиры: где живёт маржа</h2>
+  </div>
+  <p class="sec-sub">Диапазоны цен по изделиям из фанеры — от компактных стеллажей до садовых построек и модульных домов. Шкала логарифмическая, от 1 000 ₽ до 2 млн ₽, поэтому сопоставимы диапазоны, различающиеся на порядки.</p>
+
+  <div class="card">
+    <div style="margin-top:8px">
+      <div class="rng">
+        <span class="bench-label">Стеллаж, Яндекс Маркет</span>
+        <div class="rng-track"><div class="rng-fill" style="left:6.26%;width:12.86%"></div></div>
+        <span class="rng-val">1 609–4 275 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Стеллаж, Ozon</span>
+        <div class="rng-track"><div class="rng-fill" style="left:9.94%;width:28.45%"></div></div>
+        <span class="rng-val">2 129–18 500 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Стеллаж, INMYROOM</span>
+        <div class="rng-track"><div class="rng-fill" style="left:18.24%;width:35.61%"></div></div>
+        <span class="rng-val">4 000–59 900 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Кухня, фанера 18–21 мм</span>
+        <div class="rng-track"><div class="rng-fill" style="left:48.86%;width:2.35%"></div></div>
+        <span class="rng-val">40 999–48 999 ₽/пог. м</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Шкаф RONDELUX</span>
+        <div class="rng-track"><div class="rng-fill" style="left:51.31%;width:10.83%"></div></div>
+        <span class="rng-val">49 400–112 500 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Домашний ДСК</span>
+        <div class="rng-track"><div class="rng-fill" style="left:24.63%;width:30.74%"></div></div>
+        <span class="rng-val">6 500–67 256 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Садовый домик</span>
+        <div class="rng-track"><div class="rng-fill" style="left:53.78%;width:18.94%"></div></div>
+        <span class="rng-val">59 600–251 400 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Сантехмодуль</span>
+        <div class="rng-track"><div class="rng-fill" style="left:66.77%;width:16.00%"></div></div>
+        <span class="rng-val">160 000–540 000 ₽</span>
+      </div>
+      <div class="rng">
+        <span class="bench-label">Модульный дом</span>
+        <div class="rng-track"><div class="rng-fill" style="left:98.61%;width:1.39%"></div></div>
+        <span class="rng-val">от 1 800 000 ₽</span>
+      </div>
+    </div>
+    <p class="note">Источники: <a class="cite" href="report.html#cite-57">57</a>, <a class="cite" href="report.html#cite-58">58</a>, <a class="cite" href="report.html#cite-65">65</a>, <a class="cite" href="report.html#cite-106">106</a>, <a class="cite" href="report.html#cite-108">108</a>, <a class="cite" href="report.html#cite-110">110</a>, <a class="cite" href="report.html#src-327">327</a>, [com-hoz], [proecodom], [cherdak-masterskaya]. Ценовые ориентиры — из карточек товаров и прайс-листов, а не из отраслевой статистики; для садовых построек, сантехмодулей и модульных домов это единственный доступный источник.</p>
+  </div>
+
+  <div class="card">
+    <h3>Экономика производителя фанерной мебели</h3>
+    <div class="cols cols2">
+      <div class="colbar"><div class="yr">Валовая маржа, стеллаж</div><div class="v">58 %</div><div class="cap">Модель: себестоимость 2 300 ₽, розница 5 500 ₽ <a class="cite" href="report.html#cite-342">342</a></div></div>
+      <div class="colbar"><div class="yr">Валовая маржа, игровая кухня</div><div class="v">37,9 %</div><div class="cap">После комиссии площадки 22 %; выпуск 466 шт./мес. <a class="cite" href="report.html#cite-343">343</a></div></div>
+      <div class="colbar"><div class="yr">Чистая рентабельность</div><div class="v">12–17 %</div><div class="cap">Производственный цикл 20–30 дней на кухни <a class="cite" href="report.html#cite-342">342</a>–<a class="cite" href="report.html#cite-348">348</a></div></div>
+      <div class="colbar"><div class="yr">Доля фанеры в изделии</div><div class="v">10–15 %</div><div class="cap">Остальное — фасады, фурнитура, покрытие, работа, логистика <a class="cite" href="report.html#cite-344">344</a>, <a class="cite" href="report.html#cite-346">346</a></div></div>
+    </div>
+    <p class="note">Значения маржи — модельные оценки на основе опубликованных цен листа и карточек товаров. Фурнитура — около 30 % цены конечного продукта <a class="cite" href="report.html#cite-13">13</a>; логистика выросла примерно в 8 раз.</p>
+  </div>
+</section>
+
+<!-- ============ 10. ГАЛЕРЕЯ ============ -->
+<section id="gallery">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+    <h2>Изделия из фанеры: визуальный контроль</h2>
+  </div>
+  <p class="sec-sub">Фотографии берутся <b>только со страниц, где тема фанеры заявлена прямо</b> — в адресе или заголовке: «из фанеры», «мебель из фанеры», «plywood». Всего отобрано 137 таких страниц с 11 доменов, скачано 491 изображение; первый широкий проход по 19 страницам без проверки темы отбракован целиком (в нём были пластиковые детские домики и металлические площадки). Автофильтр отсекает баннеры и служебные файлы (icon, logo, banner, placeholder, слайдеры), файлы меньше 25 КБ, шириной меньше 500 px и «баннерные» пропорции. Затем покадровая проверка: фанера читается визуально, <b>в кадре нет людей</b> (кадр с людьми почти всегда рекламный баннер, а не изделие), <b>нет повторов</b> — один объект, снятый с другого ракурса, в галерею не попадает. В галерее 15 кадров; под каждым — производитель и адрес страницы-источника.</p>
+
+  <div class="gal">
+    <figure><img src="images/moonrise-kitchen-birch.jpg" loading="lazy" decoding="async" alt="Кухня из берёзовой фанеры: по краю фасада виден кант листа. "><figcaption><span class="tag">Кухни</span>Кухня из берёзовой фанеры: по краю фасада виден кант листа. <b>MOONRISE</b>, Петергофское ш. 73Б.<span class="src">moon-rise.ru/kuxni</span></figcaption></figure>
+    <figure><img src="images/moonrise-kitchen-dining.jpg" loading="lazy" decoding="async" alt="Кухня-столовая: открытые стеллажи и полки по всей стене. <b>"><figcaption><span class="tag">Кухни</span>Кухня-столовая: открытые стеллажи и полки по всей стене. <b>MOONRISE</b>.<span class="src">moon-rise.ru/kuxni</span></figcaption></figure>
+    <figure><img src="images/akmebel-kitchen-fasads.jpg" loading="lazy" decoding="async" alt="Кухня: фасады — фанера 18–21 мм, сорт 2/2. <b>АК-Мебель</b>,"><figcaption><span class="tag">Кухни</span>Кухня: фасады — фанера 18–21 мм, сорт 2/2. <b>АК-Мебель</b>, ул. Стандартная 6, Москва.<span class="src">angelkuhni.ru/mebel-iz-fanery/kuhni-iz-fanery</span></figcaption></figure>
+    <figure><img src="images/akmebel-kitchen-yellow.jpg" loading="lazy" decoding="async" alt="Кухонный гарнитур с фанерными фасадами и открытыми полками. "><figcaption><span class="tag">Кухни</span>Кухонный гарнитур с фанерными фасадами и открытыми полками. <b>АК-Мебель</b>.<span class="src">angelkuhni.ru/mebel-iz-fanery/kuhni-iz-fanery</span></figcaption></figure>
+    <figure><img src="images/asmebel-drawers.jpg" loading="lazy" decoding="async" alt="Модуль с ящиками из фанеры: на торцах видна структура листа."><figcaption><span class="tag">Мебель</span>Модуль с ящиками из фанеры: на торцах видна структура листа. <b>АС-Мебель</b>.<span class="src">as-mebel-spb.ru</span></figcaption></figure>
+    <figure><img src="images/rondelux-tall-wardrobe.jpg" loading="lazy" decoding="async" alt="Шкаф из берёзовой фанеры с открытой дверью: корпус, полки и "><figcaption><span class="tag">Мебель</span>Шкаф из берёзовой фанеры с открытой дверью: корпус, полки и крючки из листа. <b>RONDELUX</b>.<span class="src">rondelux.ru/plywood_furniture/plywood_catalog/шкафы/shkaf-is-faneri</span></figcaption></figure>
+    <figure><img src="images/rondelux-bed-ladder.jpg" loading="lazy" decoding="async" alt="Кровать с фанерным ограждением и лестницей. <b>RONDELUX</b>,"><figcaption><span class="tag">Мебель</span>Кровать с фанерным ограждением и лестницей. <b>RONDELUX</b>, Балашиха.<span class="src">rondelux.ru/shkafi-is-faneri</span></figcaption></figure>
+    <figure><img src="images/rondelux-commode.jpg" loading="lazy" decoding="async" alt="Комод из берёзовой фанеры: корпус, ящики и опоры — один лист"><figcaption><span class="tag">Комоды</span>Комод из берёзовой фанеры: корпус, ящики и опоры — один лист. <b>RONDELUX</b>.<span class="src">rondelux.ru/plywood_furniture/plywood_catalog/catalog_plywood_tumbi/тумба-из-фанеры-2</span></figcaption></figure>
+    <figure><img src="images/rondelux-storage-system.jpg" loading="lazy" decoding="async" alt="Система хранения из тёмной фанеры: открытые ниши и ярусы. <b"><figcaption><span class="tag">Стеллажи</span>Система хранения из тёмной фанеры: открытые ниши и ярусы. <b>RONDELUX</b>.<span class="src">rondelux.ru/plywood_furniture/plywood_catalog/catalog_plywood_tumbi/тумба-из-фанеры-10</span></figcaption></figure>
+    <figure><img src="images/rondelux-lattice.jpg" loading="lazy" decoding="async" alt="Фанерная реечная сетка крупным планом: в кромке видны слои л"><figcaption><span class="tag">Лестницы</span>Фанерная реечная сетка крупным планом: в кромке видны слои листа. <b>RONDELUX</b>.<span class="src">rondelux.ru/kuhni-is-faneri</span></figcaption></figure>
+    <figure><img src="images/rondelux-bar.jpg" loading="lazy" decoding="async" alt="Барный стеллаж из фанеры — типовое изделие для HoReCa. <b>RO"><figcaption><span class="tag">HoReCa</span>Барный стеллаж из фанеры — типовое изделие для HoReCa. <b>RONDELUX</b>.<span class="src">rondelux.ru/plywood</span></figcaption></figure>
+    <figure><img src="images/thefields-shelving-wall.jpg" loading="lazy" decoding="async" alt="Стеллаж-стена из берёзовой фанеры. <b>The Fields</b>."><figcaption><span class="tag">Стеллажи</span>Стеллаж-стена из берёзовой фанеры. <b>The Fields</b>.<span class="src">thefields.ru/stands-shelving/material-is-plywood</span></figcaption></figure>
+    <figure><img src="images/thefields-tv-console.jpg" loading="lazy" decoding="async" alt="Тумба под ТВ из фанеры с открытыми нишами. <b>The Fields</b>"><figcaption><span class="tag">Мебель</span>Тумба под ТВ из фанеры с открытыми нишами. <b>The Fields</b>.<span class="src">thefields.ru/stands-shelving/material-is-plywood</span></figcaption></figure>
+    <figure><img src="images/thefields-console.jpg" loading="lazy" decoding="async" alt="Консоль из фанеры в прихожей: открытые полки, цельный корпус"><figcaption><span class="tag">Мебель</span>Консоль из фанеры в прихожей: открытые полки, цельный корпус. <b>The Fields</b>.<span class="src">thefields.ru/bufety-i-vitriny/material-is-plywood</span></figcaption></figure>
+    <figure><img src="images/adwoodcraft-cutlery-tray.jpg" loading="lazy" decoding="async" alt="Лоток для столовых приборов из берёзовой фанеры с пищевым ма"><figcaption><span class="tag">HoReCa</span>Лоток для столовых приборов из берёзовой фанеры с пищевым маслом. <b>AdWoodCraft</b>.<span class="src">adwoodcraft.ru</span></figcaption></figure>
+  </div>
+  <p class="note">Фотографии — снимки карточек товаров с сайтов производителей, скачаны 10 декабря 2026 г. для внутреннего исследования рынка и использованы здесь в справочных целях с указанием источника. Логотипы и товарные знаки принадлежат их правообладателям. Полный пул по фанерным страницам — в <a href="contact-sheet.html">контактном листе</a>; товарные карточки, прошедшие фильтр, — в <a href="strict-products.html">листе товарных страниц</a> и <a href="strict-thefields.html">листе The Fields</a>; отбракованный первый проход — в папке <span class="mono">images_broad</span>.</p>
+</section>
+
+<!-- ============ 11. ВЫВОДЫ ============ -->
+<section id="conclusion">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v10l8 5 8-5V7Z"/><path d="m9 12 2 2 4-4"/></svg>
+    <h2>Пять выводов, которые стоит унести</h2>
+  </div>
+
+  <div class="card">
+    <ol style="margin:0;padding-left:20px;font-size:14.4px;color:var(--ink2);line-height:1.6">
+      <li style="margin-bottom:10px"><b style="color:var(--ink)">Фанера — ниша, а не отдельный рынок.</b> В номенклатуре Росстата мебель из фанеры не выделяется. Строить бизнес на ожидании, что фанера «вытеснит ЛДСП», — ошибка: производитель сырья прямо говорит, что массовым каналом сбыта фанера не станет <a class="cite" href="report.html#src-307">307</a>.</li>
+      <li style="margin-bottom:10px"><b style="color:var(--ink)">Подмосковье останется фабрикой столицы, но её рост замедлится.</b> +64,9 % — эффект переноса мощностей; база 67,5 млрд ₽ уже велика <a class="cite" href="report.html#src-535">535</a>, <a class="cite" href="report.html#src-546">546</a>.</li>
+      <li style="margin-bottom:10px"><b style="color:var(--ink)">Сертификация станет и условием, и фильтром.</b> Для муниципального канала — обязательным, и одновременно освобождает нишу для тех, кто его прошёл.</li>
+      <li style="margin-bottom:10px"><b style="color:var(--ink)">Спрос формулируется по функции, а не по материалу.</b> В реальных поисковых запросах Avito слова «фанера» нет: «детская площадка из дерева», «турник», «горка для ребёнка». Материал — в описании и гарантиях, но не в семантике.</li>
+      <li><b style="color:var(--ink)">Основной прирост — в B2B.</b> HoReCa, торговые помещения, застройщики, офисы, коворкинги, муниципальные программы. Частный сегмент фанерной мебели — премиальная, а не массовая история.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Где искать спрос: зафиксированные объёмы</h3>
+    <div class="cols cols2">
+      <div class="colbar"><div class="yr">МАФ в Москве</div><div class="v">56 879</div><div class="cap">единиц малых архитектурных форм <a class="cite" href="report.html#cite-397">397</a></div></div>
+      <div class="colbar"><div class="yr">Площадок в МО</div><div class="v">712 + 738</div><div class="cap">детских и спортивных площадок <a class="cite" href="report.html#cite-416">416</a></div></div>
+      <div class="colbar"><div class="yr">Благоустройство, 2026</div><div class="v">15,8 млрд ₽</div><div class="cap">направлено из платных парковок; план — свыше 2 000 дворов <a class="cite" href="report.html#src-157">157</a>–<a class="cite" href="report.html#src-161">161</a></div></div>
+      <div class="colbar"><div class="yr">Ввод жилья, Мск + МО</div><div class="v">19,9 млн м²</div><div class="cap">2025 г.; реновация — 5 176 домов, ≈350 тыс. квартир <a class="cite" href="report.html#cite-521">521</a>, <a class="cite" href="report.html#cite-577">577</a></div></div>
+    </div>
+    <p class="note">Дополнительно: 3 981 мастер и 158 компаний по «мебели из фанеры» на Профи.ру, 8 591 отзыв за 12 месяцев, средний рейтинг 4,87 <a class="cite" href="report.html#src-324">324</a> — конкуренция в B2C идёт ценой и скоростью, а не качеством.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="method">
+    <h2>Методология и использование</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Откуда цифры</h3>
+        <p>Все числовые значения взяты из основного отчёта по рынку мебели из фанеры в Москве и Подмосковье (<a href="report.html">REPORT.md в HTML</a>, 952 строк, 512 inline-ссылок на 213 уникальных номеров источников в <a href="sources.html">логе источников</a>). Расчётные величины помечены как «модельная оценка», данные без отдельной статистической публикации — как «прокси». Шесть противоречий между источниками, девять пробелов в данных и шесть несоответствий между текстом и цифрами разобраны в приложениях Б, В и Е отчёта.</p>
+      </div>
+      <div>
+        <h3>Откуда фотографии</h3>
+        <p>Снимки берутся только со страниц, где фанера заявлена прямо в адресе или заголовке («из фанеры», «plywood»): 137 страниц с 11 доменов, 491 загрузка, автофильтр баннеров и служебных файлов, затем покадровая проверка. В галерею попали 15 кадров без людей и без повторов одного объекта; под каждым — производитель и адрес страницы. Логотипы и товарные знаки принадлежат их правообладателям.</p>
+      </div>
+      <div>
+        <h3>Как пользоваться</h3>
+        <p>Страница открывается локально в браузере, интернет нужен только для загрузки библиотеки графиков — если сети нет, под графиком динамики автоматически появляется та же таблица. Модельные оценки не являются рекомендацией по ценам: проверяйте их по первоисточникам в логе.</p>
+      </div>
+    </div>
+    <div class="srcline">
+      <a href="report.html">Основной отчёт — HTML</a>
+      <a href="sources.html">Лог источников — HTML, 622 записи</a>
+      <a href="plan.html">План исследования — HTML</a>
+      <a href="REPORT.md">REPORT.md (исходник)</a>
+      <a href="SOURCES_LOG.md">SOURCES_LOG.md (исходник)</a>
+      <a href="RESEARCH_PLAN.md">RESEARCH_PLAN.md (исходник)</a>
+      <a href="contact-sheet.html">Контактный лист (450 фото)</a>
+      <a href="shortlist.html">Контрольный лист (112 карточек)</a>
+      <a href="strict-products.html">Лист товарных карточек</a>
+      <a href="strict-thefields.html">Лист The Fields</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  if (typeof Chart === 'undefined') {
+    var fb = document.getElementById('mo-fallback');
+    if (fb) fb.style.display = 'block';
+    var w = document.getElementById('chart-mo');
+    if (w) w.parentNode.style.display = 'none';
+    return;
+  }
+  Chart.defaults.font.family = "'Manrope','Outfit',sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#7c7a72';
+
+  var grid = 'rgba(0,0,0,.05)';
+
+  new Chart(document.getElementById('chart-mo'), {
+    type: 'line',
+    data: {
+      labels: ['I кв','янв–апр','янв–май','янв–июн','янв–июл','янв–авг','янв–сен','янв–окт','янв–ноя','2025 год'],
+      datasets: [
+        {
+          label: 'Прирост к предыдущему периоду, %',
+          data: [23.8,47.4,51.2,46.6,46.7,43.8,48.1,51.3,59.2,64.9],
+          borderColor: '#2f6f5e',
+          backgroundColor: 'rgba(47,111,94,.10)',
+          fill: true, tension: .35, borderWidth: 2.5,
+          pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: '#2f6f5e', pointBorderColor: '#fff', pointBorderWidth: 1.5,
+          yAxisID: 'y'
+        },
+        {
+          label: 'ИПП за период, % к прошлому году',
+          data: [105.2,106.6,106.8,107.0,104.5,103.5,103.2,103.0,102.5,105.5],
+          borderColor: '#c97b3f', borderDash: [5,4], borderWidth: 2,
+          backgroundColor: 'transparent', fill: false, tension: .35,
+          pointRadius: 3, pointHoverRadius: 6, pointBackgroundColor: '#c97b3f', pointBorderColor: '#fff', pointBorderWidth: 1.5,
+          yAxisID: 'y1'
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#14171e', padding: 11, cornerRadius: 8,
+          titleFont: { family: "'Manrope',sans-serif", size: 12.5, weight: '600' },
+          bodyFont: { family: "'JetBrains Mono',monospace", size: 12 },
+          displayColors: true, boxWidth: 9, boxHeight: 9, boxPadding: 4,
+          callbacks: {
+            label: function(c){ return c.dataset.label + ': ' + String(c.parsed.y).replace('.', ',') + ' %'; }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { display: false }, border: { color: '#e9e3d6' }, ticks: { maxRotation: 0, autoSkip: true, font: { size: 11 } } },
+        y: {
+          min: 0, max: 70,
+          title: { display: true, text: 'Прирост, %', font: { size: 11.5 }, color: '#7c7a72' },
+          grid: { color: grid, drawTicks: false }, border: { display: false },
+          ticks: { stepSize: 10, callback: function(v){ return v + '%'; }, font: { size: 11 } }
+        },
+        y1: {
+          position: 'right', min: 100, max: 110,
+          title: { display: true, text: 'ИПП, %', font: { size: 11.5 }, color: '#7c7a72' },
+          grid: { display: false }, border: { display: false },
+          ticks: { stepSize: 2, callback: function(v){ return v + '%'; }, font: { size: 11 } }
+        }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
