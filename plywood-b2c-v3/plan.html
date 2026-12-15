@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План исследования — Изделия из фанеры для конечного пользователя как дополнительное направление для столярного цеха</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fff; --line:#e9e3d6; --ink:#14171e; --ink2:#3a4256; --muted:#7c7a72;
+  --primary:#2f6f5e; --accent:#c97b3f;
+  --primary-soft:rgba(47,111,94,.09); --accent-soft:rgba(201,123,63,.12);
+  --shadow:0 2px 8px rgba(0,0,0,.04); --shadow2:0 4px 16px -2px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Manrope','Outfit',system-ui,sans-serif;font-size:15.5px;line-height:1.62;
+  background-image:radial-gradient(1100px 520px at 8% -8%, rgba(47,111,94,.055), transparent 62%),
+                   radial-gradient(900px 480px at 96% 4%, rgba(201,123,63,.05), transparent 60%);
+  background-attachment:fixed}
+h1,h2,h3{font-family:'Playfair Display','DM Serif Display',Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(28px,3.8vw,40px);line-height:1.14}
+h2{font-size:clamp(22px,2.5vw,27px);line-height:1.22;margin:44px 0 10px}
+h3{font-size:18px;line-height:1.3;margin:30px 0 8px}
+h4{font-size:15.5px;margin:22px 0 6px;color:var(--ink2)}
+p{margin:0 0 11px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+
+.top{padding:44px 0 10px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--primary);margin-bottom:16px}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.lead{font-size:16px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:14px 0 0}
+.metaline{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.metaline b{color:var(--ink2);font-weight:500}
+
+.navchips{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px}
+.navchips a{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;
+  padding:6px 10px;background:var(--card);color:var(--ink2)}
+.navchips a:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+
+.layout{display:grid;gap:28px;align-items:start}
+@media (min-width:1080px){.layout{grid-template-columns:236px 1fr;gap:40px}}
+.toc{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.toc h4{font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;font-size:13.2px;line-height:1.42;max-height:70vh;overflow:auto}
+.toc li{margin:0 0 6px}
+.toc a{display:block;color:var(--ink2);padding:3px 0}
+.toc a:hover{color:var(--primary);text-decoration:none}
+.toc .sub{padding-left:12px;font-size:12.4px;color:var(--muted)}
+.toc .sub a{color:var(--muted)}
+.doc{min-width:0}
+.doc h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line)}
+.doc h2:first-of-type{border-top:none}
+.doc p,.doc li{max-width:74ch}
+.doc ul,.doc ol{padding-left:22px;margin:0 0 12px}
+.doc li{margin-bottom:5px}
+.doc ul ul,.doc ol ul,.doc ul ol,.doc ol ol{margin:6px 0 2px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+.doc blockquote{margin:0 0 16px;padding:12px 16px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;color:var(--ink2)}
+.doc blockquote p{margin:0 0 6px}
+.doc code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:#f1ede4;border-radius:5px;padding:1px 5px}
+.doc img,.tw img{max-width:100%;height:auto}
+.doc{min-width:0}
+.doc table{max-width:100%}
+
+.tw{overflow-x:auto;margin:14px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:520px}
+th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:11.2px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;padding:0 10px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px 9px 0;border-bottom:1px solid #f3efe6;color:var(--ink2);vertical-align:top}
+td b{color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:none}
+tr:target td{background:var(--primary-soft)}
+
+a.cite{font-family:'JetBrains Mono',monospace;font-size:.82em;color:var(--primary);
+  background:var(--primary-soft);border-radius:5px;padding:0 4px;white-space:nowrap}
+a.cite:hover{background:var(--primary);color:#fff;text-decoration:none}
+a.cite.tag{font-size:.76em;color:#a35f27;background:var(--accent-soft)}
+a.cite.tag:hover{background:var(--accent);color:#fff}
+span.cite.tag{color:#a35f27;background:var(--accent-soft)}
+span.cite.tag.dead{cursor:help;opacity:.72;border-bottom:1px dotted #a35f27}
+a.srcnum{font-family:'JetBrains Mono',monospace;font-size:12.6px;color:var(--primary)}
+a.srcnum:hover{text-decoration:underline}
+[id^="tag-"],[id^="cite-"],[id^="src-"]{scroll-margin-top:20px}
+h2[id],h3[id]{scroll-margin-top:20px}
+
+.notice{background:var(--accent-soft);border:1px solid rgba(201,123,63,.35);border-radius:14px;
+  padding:12px 16px;margin:0 0 18px;font-size:13.4px;line-height:1.55;color:var(--ink2)}
+.notice b{color:var(--ink)}
+
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);margin:26px 0 34px}
+.method h2{font-size:20px;margin:0 0 12px;border:none;padding:0}
+.method-grid{display:grid;gap:16px}
+@media (min-width:860px){.method-grid{grid-template-columns:repeat(3,1fr)}}
+.method-grid h3{font-family:'Manrope',sans-serif;font-size:14.5px;font-weight:600;margin:0 0 6px;color:var(--primary)}
+.method-grid p{margin:0;font-size:13.2px;line-height:1.55;color:var(--ink2);max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px}
+.chips a{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.chips a:hover{border-color:var(--primary);text-decoration:none}
+
+.log{list-style:none;margin:0;padding:0}
+.log li{border-bottom:1px solid #f1ece1;padding:10px 0 11px;max-width:none;display:grid;
+  grid-template-columns:52px minmax(0,1fr);gap:10px;font-size:13.4px;line-height:1.5}
+.log li:last-child{border-bottom:none}
+.log li:target{background:var(--primary-soft);border-radius:10px;padding-left:8px;margin-left:-8px}
+.log .n{font-family:'JetBrains Mono',monospace;color:var(--primary);font-size:12.4px;padding-top:2px}
+.log .b{color:var(--ink2);min-width:0;overflow-wrap:anywhere}
+.log .b b{color:var(--ink);font-weight:600}
+.log .u{font-family:'JetBrains Mono',monospace;font-size:11.8px;word-break:break-all;color:var(--muted)}
+.log .u a{color:var(--muted)}
+.log .u a:hover{color:var(--primary)}
+.backlink{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);margin-left:8px}
+.backlink:hover{color:var(--primary)}
+.log .sec{grid-template-columns:1fr;display:block;border-bottom:none;padding:30px 0 8px}
+.log .sec h3{font-size:19px;margin:0 0 4px;color:var(--ink)}
+.log .sec p{margin:0;color:var(--muted);font-size:12.6px}
+.log .sec:target{background:transparent}
+.log .sec:target h3{color:var(--primary)}
+.log ul.facts{margin:6px 0 4px;padding-left:18px;list-style:disc}
+.log ul.facts li{display:list-item;border-bottom:none;padding:0 0 3px;margin:0;
+  grid-template-columns:none;gap:0;max-width:none}
+pre.code{background:#f1ede4;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;overflow-x:auto;margin:14px 0 18px}
+pre.code code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;
+  line-height:1.55;background:none;padding:0;white-space:pre}
+span.cite.gap{color:var(--muted);background:rgba(124,122,114,.13);
+  border-bottom:1px dotted var(--muted);cursor:help}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;
+  text-transform:uppercase;color:#a35f27;background:var(--accent-soft);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.badge.ok{color:var(--primary);background:var(--primary-soft)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 60px;color:var(--muted);font-size:12.8px;line-height:1.6}
+@media print{body{background:#fff}.toc{position:static}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="eyebrow"><span>План исследования</span><span class="dot"></span><span>исследование</span></div><h1>План исследования</h1><p class="lead">Как собирался отчёт: под-темы, волны поиска, цели по источникам и факт выполнения.</p><div class="navchips"><a href="index.html">Визуальный отчёт</a><a href="sources.html">Лог источников</a><a href="plan.html">План исследования</a></div></header><div class="layout"><nav class="toc"><h4>Содержание</h4><ol><li><a href="#primary-topic">Primary topic</a></li><li><a href="#sub-topics-11">Sub-topics (11)</a></li><li><a href="#search-queries-по-приоритету">Search queries (по приоритету)</a></li><li><a href="#source-targets">Source targets</a></li><li><a href="#timeline-phases">Timeline phases</a></li><li><a href="#ограничения-и-допущения">Ограничения и допущения</a></li><li><a href="#итоговые-файлы">Итоговые файлы</a></li><li><a href="#статус-выполнения-12-2026">Статус выполнения (12.2026)</a></li><li><a href="#редакция-2-0-отчёта-12-12-2026">Редакция 2.0 отчёта (12.12.2026)</a></li></ol></nav><article class="doc"><h1 id="research-plan-изделия-из-фанеры-для-конечного-пользователя-дополнитель">Research Plan — Изделия из фанеры для конечного пользователя: дополнительное направление для столярного цеха</h1>
+<h2 id="primary-topic">Primary topic</h2>
+<p>Рынок B2C-изделий из фанеры (ФСФ/ФК/ЛФС, фанера + шпон + HPL/плёнка) в Москве и ближайшем Подмосковье как <strong>дополнительное направление к столярному цеху</strong>: какие изделия реально продаются конечному покупателю, по каким ценам, через какие каналы, с какой себестоимостью и в каком объёме, и какое направление даст цеху деньги, а не загрузку склада.</p>
+<p>Отличие от смежного проекта <code>plywood-furniture-market-moscow</code> (мебель из фанеры, B2B/B2C-корпусная, там — рынок целиком). Здесь — <strong>узкая продуктовая линия малого форм-фактора и не-мебельных изделий</strong>, произведённых малым цехом, и пригодность этого как второго денежного потока.</p>
+<h2 id="sub-topics-11">Sub-topics (11)</h2>
+<ol><li><strong>Границы категории.</strong> Что считать «изделием из фанеры для конечного пользователя»: немебельные изделия малого форм-фактора (детские домики и площадки, ДСК, разделители, лавки, подставки, вазы/посуда, органайзеры, полки, мобильные столики, мангальные и пергольные зоны, теплицы, будки, кормушки, велопарковки, настольные игры). Границы с мебелью на заказ, DIY-товарами и ремесленным хендмейдом.</li><li><strong>Спрос: объём, динамика, драйверы.</strong> B2C-спрос на фанерные изделия в РФ и МО, динамика 2023–2026, драйверы: благоустройство дачи и участка, детский сегмент, тренд на эко-дизайн и DIY, сокращение числа розничных магазинов мебели.</li><li><strong>Продуктовая матрица.</strong> 20–30 конкретных изделий: назначение, материал/толщина, средняя цена, ожидаемая сложность, тип спроса, регуляторный статус, маржинальность.</li><li><strong>Экономика цеха.</strong> Себестоимость изделия: раскрой (в т. ч. ЧПУ и форматно-раскроечный станок), фрезеровка, кромление, шлифовка, финиш (краска/лак/масло/шпон/HPL), фурнитура и крепёж, упаковка и логистика до покупателя, трудозатраты, амортизация оборудования.</li><li><strong>Сырьё и комплектующие.</strong> Фанера 6–21 мм под этот сегмент: марки, цены, складские остатки в МО, ламинированная фанера и HPL, шпон, фанерный крепёж (гайки, шайбы, стяжные шпильки), петли/направляющие/ролики, краски и лаки, фанера vs альтернативы (ЛДСП, МДФ, массив, пластик, металл).</li><li><strong>Ценовые сегменты и ценовая лестница.</strong> Нормализованные единицы (₽/пог. м, ₽/кг изделия, ₽/м² поверхности) — чтобы сравнивать изделия разной конструкции; разброс цен внутри категории; ценовые позиции «якорных» изделий.</li><li><strong>Маркетплейсы как основной канал B2C.</strong> Ozon, Wildberries, Яндекс Маркет, Avito: категории, число продавцов, цены, комиссии, логистика, продвижение, возвраты, рекламный мультипликатор, рейтинг и отзывы, требования к упаковке и маркировке.</li><li><strong>Офлайн и собственные каналы.</strong> Магазины товаров для дома и дачи, строительные магазины, маркетплейсы товаров для дома, HoReCa-мелкий опт, ярмарки и фестивали, собственный сайт/D2C, соцсети, дизайнеры и студии, работа с частными заказчиками садовых построек.</li><li><strong>Регуляторика и сертификация.</strong> ТР ЕАЭС 042/2017 (детское оборудование), ТР ТС 025/2012 (мебельная продукция), ГОСТ, требования к МАФ и детским площадкам (ТР ЕАЭС 042/2017 и ГОСТ), товары для животных, требования к товарам для детей в частном секторе, маркировка, проектирование документации, страхование ответственности.</li><li><strong>Конкурентная среда.</strong> Российские производители B2C-изделий из фанеры, маркетплейс-селлеры и «фабрики-ноунейм», крафт-мастера и студии, DIY-аналоги и импорт (Китай, Турция), ценовые позиции ключевых игроков, барьеры входа.</li><li><strong>Ниши, точки входа и прогноз.</strong> Где цех может заработать дополнительное направление: карта точек входа со скорингом, ТЭО дополнительного направления, дорожная карта запуска, дешёвые проверочные эксперименты, чего делать не следует.</li></ol>
+<h2 id="search-queries-по-приоритету">Search queries (по приоритету)</h2>
+<ul><li>P1: изделия из фанеры для дома купить Москва; фанерные изделия для дачи цена; фанера мебель для дома интерьер</li><li>P1: детский домик из фанеры купить цена Москва; детская игровая площадка из фанеры цена купить</li><li>P1: домашний спортивный комплекс из фанеры цена купить; шведская стенка деревянная комплекс цена</li><li>P1: Ozon Wildberries фанерные изделия полка стеллаж органайзер; маркетплейс фанера ваза поднос подставка</li><li>P1: себестоимость производства фанерных изделий; цена раскроя фанеры чпу; сколько стоит раскроить фанеру</li><li>P1: фанера цена лист Москва 2026 купить; ламинированная фанера цена HPL Москва</li><li>P2: ТР ЕАЭС 042/2017 детские площадки сертификация; ГОСТ детские игровые площадки МАФ; сертификация изделий из фанеры</li><li>P2: маркетплейс комиссии Ozon Wildberries 2026 продавцу; продвижение товара маркетплейс стоимость</li><li>P2: теплица из фанеры своими руками; мангальная зона из фанеры цена; пергола фанера</li><li>P2: велопарковка из фанеры цена; будка для собаки из фанеры; кормушка курицам из фанеры</li><li>P2: дизайн-студия заказ мебели из фанеры малая партия; крафт производитель изделий из фанеры</li><li>P3: тренды эко дизайн интерьер дерево 2026; минимализм мебель из фанеры; DIY столярка рынок</li><li>P3: мини цех столярное производство оборудование окупаемость; ЧПУ фрезеровка фанеры стоимость владения</li></ul>
+<h2 id="source-targets">Source targets</h2>
+<ul><li>Минимум 100 уникальных проверенных URL</li><li>Минимум 4 разных типа источников (статистика/госрегуляторы; отраслевые СМИ и исследования; сайты производителей, дистрибьюторов и маркетплейсов; отзывы покупателей и отраслевые форумы; нормативные документы и реестры)</li><li>Приоритет: 2024–2026; источники до 2023 — только для исторического контекста</li><li>Каждая цифра в отчёте — со ссылкой на номер источника; расчётные значения помечаются «модельная оценка», прокси — «прокси»</li></ul>
+<h2 id="timeline-phases">Timeline phases</h2>
+<ul><li>phase1: широкий сбор (30+ URL) по P1-запросам</li><li>phase2: углубление по 11 под-темам, добор до 100+ URL</li><li>phase3: чтение ключевых источников, извлечение цифр, матрица фактов</li><li>phase4: кросс-верификация цифр (каждая — минимум 2 источника), разбор противоречий</li><li>phase5: расчёт объёма рынка и ТЭО, графики, синтез отчёта</li></ul>
+<h2 id="ограничения-и-допущения">Ограничения и допущения</h2>
+<ul><li>Гео по умолчанию: Москва и ближайшее Подмосковье (как в предыдущем проекте)</li><li>Параметры цеха неизвестны: расчёты ведутся в диапазонах и помечены как модельная оценка; в отчёте — отдельный блок «что нужно от владельца цеха» с перечнем входных данных</li><li>Данные маркетплейсов — из публичных карточек и отраслевых разборов; официальной статистики по продажам фанерных изделий в B2C не существует, это фиксируется как пробел</li></ul>
+<h2 id="итоговые-файлы">Итоговые файлы</h2>
+<ul><li><code>REPORT.md</code> — основной отчёт: экспресс-резюме, разделы 1–7, приложения А–Ж</li><li><code>SOURCES_LOG.md</code> — лог источников с URL, типом, датой и подтверждаемым фактом</li><li><code>RESEARCH_PLAN.md</code> — этот файл</li><li><code>charts/</code> — графики для отчёта (PNG, 7 файлов)</li><li><code>_raw/</code> — расчётная модель <code>calc.py</code> и её вывод <code>calc_out.txt</code>, скрипт графиков <code>make_charts.py</code>, сборщик лога <code>build_sources_log.py</code>, исходные отчёты четырёх поисковых волн</li></ul>
+<hr>
+<h2 id="статус-выполнения-12-2026">Статус выполнения (12.2026)</h2>
+<p>План выполнен полностью. Фактические показатели:</p>
+<div class='tw'><table><thead><tr><th>Показатель</th><th>План</th><th>Факт</th></tr></thead><tbody><tr><td>Под-темы</td><td>11</td><td>11, все раскрыты</td></tr><tr><td>Уникальные URL</td><td>≥ 100</td><td><strong>549</strong> в 567 записях; 214 открыты и прочитаны напрямую, остальные — из индексированной выдачи</td></tr><tr><td>Типы источников</td><td>≥ 4</td><td><strong>6</strong> (госстатистика и госрегуляторы; техрегламенты, ГОСТы и своды правил; производители, дистрибьюторы и прайсы услуг; маркетплейсы и каналы; отраслевая аналитика и деловые СМИ; отзывы, форумы и агрегаторы)</td></tr><tr><td>Приложения</td><td>А–Г</td><td><strong>А–И</strong> (добавлены Б — регуляторная карта, Ж — сводка сверки, З — сводка векторов оптимизации, И — реестр правил и формул)</td></tr><tr><td>Расчёт объёма рынка</td><td>сверху вниз + снизу вверх</td><td><strong>Три независимые прокси-методики</strong> + сведение; все помечены «модельная оценка»</td></tr><tr><td>ТЭО</td><td>требуется</td><td>Сделано: 3 сценария, точка безубыточности, инвестиции в 3 сценария, сырьевой эквивалент</td></tr><tr><td>Кросс-верификация цифр</td><td>каждая — 2 источника</td><td>Выполнена в Приложении В (12 разбираемых противоречий) и Приложении Ж (74 проверенных числовых утверждения)</td></tr></tbody></table></div>
+<p><strong>Отклонения от плана и их причины:</strong></p>
+<ol><li><strong>Коррекция постановки задачи в под-теме 9.</strong> В плане ТР ЕАЭС 042/2017 назван «детское оборудование». По факту это «О безопасности <strong>оборудования для детских игровых площадок</strong>»; продукцию для детей регулирует ТР ТС 007/2011. Разделение проведено в отчёте (раздел 2.9, Приложение Б).</li><li><strong>Добавлен раздел S лога.</strong> 288 URL из собственных 16 поисковых запросов открывались на предмет релерантности, но их текст брался из индексированной выдачи. Они вынесены в отдельный раздел S и помечены как маршрутизаторы; ни одна цифра отчёта на них не опирается.</li><li><strong>Плановые цифры по «нормам выработки» не получены.</strong> В открытых источниках нет ни норм выхода деталей из листа, ни трудоёмкости операций, ни тарифов на электроэнергию для деревообработки. Расчёт построен на прайсах услуг с явными модельными допущениями (Приложение Д.2) и блоком «что нужно от владельца цеха» (Приложение Д.1).</li><li><strong>Ниши «теплица из фанеры» и «мангальная зона из фанеры» оказались пустыми</strong>, а не незанятыми: производителей B2C-изделий из фанеры в этих категориях нет, а спрос закрыт поликарбонатом, брусом, металлом и массивом. Это зафиксировано как вывод, а не как возможность.</li></ol>
+<hr>
+<h2 id="редакция-2-0-отчёта-12-12-2026">Редакция 2.0 отчёта (12.12.2026)</h2>
+<p>По запросу владельца отчёт доработан:</p>
+<ol><li><strong>В каждый пункт добавлены метод расчёта и вектор оптимизации</strong> — формат «Метод → Вектор → Источник» описан в разделе 1.4 отчёта; 36 блоков метода и 35 блоков вектора.</li><li><strong>Проведён аудит расчётной модели</strong> (<code>_raw/audit.py</code> → <code>_raw/audit_out.txt</code>): объём упаковки, масса, коэффициент заполнения, маржинальная цена литра по каналам, собственная формула минимальной цены, пересчёт юнит-экономики с корректным тарифом хранения Ozon.</li><li><strong>Найдены и исправлены 12 несоответствий</strong> (Приложение Ж, п. Н1–Н12), в том числе: тариф хранения Ozon (вынужденное размещение против КГТ), объём упаковки против стоимости короба, «тяжелее ~15–20 л» вместо «объёмнее», вердикт по настольным играм, противоречие ценового коридора гипотезы 1, несуществующая себестоимость 465 ₽ в гипотезе 2, три разные величины нагрузки канала.</li><li><strong>Добавлены 4 источника</strong>: <a class="cite" href="sources.html#src-B91">B91</a> и <a class="cite" href="sources.html#src-B92">B92</a> — официальные тарифы размещения Ozon и дни без платы; <a class="cite" href="sources.html#src-D43">D43</a> и <a class="cite" href="sources.html#src-D44">D44</a> — плотность берёзовой фанеры.</li><li><strong>Перерисован график 3</strong> (<code>_raw/make_chart3.py</code>) под исправленные объёмы и вердикты.</li></ol></article></div><footer>
+  <div class="method" style="margin:0">
+    <h2>Методология и использование</h2>
+    <div class="method-grid">
+      <div><h3>Что это</h3><p>План исследования: декомпозиция темы на под-темы, волны поиска, цели по источникам и факт выполнения.</p></div>
+      <div><h3>Как соотносится с отчётом</h3><p>План показывает, как собирался отчёт: под-темы, волны поиска, цели по источникам, кросс-верификация и разбор противоречий.</p></div>
+      <div><h3>Где смотреть цифры</h3><p>Все числа — в основной отчёт, все источники — в лог. Визуальная часть показывает те же данные в графиках и подписях к источникам.</p></div>
+    </div>
+    <div class="chips"><a href="index.html">Визуальный отчёт</a><a href="report.html">Основной отчёт</a><a href="sources.html">Лог источников</a><a href="RESEARCH_PLAN.md">RESEARCH_PLAN.md</a></div>
+  </div>
+</footer>
+</div></body></html>
