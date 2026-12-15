@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант два — Изделия из фанеры для конечного пользователя — визуальный отчёт</title>
+<meta name="description" content="Визуальный отчёт по исследованию B2C-изделий из фанеры в Москве и ближайшем Подмосковье: правило объёма, нагрузка каналов, себестоимость, ТЭО, регуляторная карта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --ink:#1d1c19; --muted:#6b675f; --line:#e2ddd3;
+  --primary:#2f6f5e; --accent:#c97b3f;
+  --primary-soft:rgba(47,111,94,.09); --accent-soft:rgba(201,123,63,.12);
+  --shadow:0 2px 8px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Manrope','DejaVu Sans',sans-serif; font-size:15px; line-height:1.6;
+}
+h1,h2,h3{font-family:'Playfair Display','DejaVu Serif',serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.14}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.22}
+h3{font-size:17px;line-height:1.32;display:flex;gap:10px;align-items:flex-start}
+h3 svg{flex:none;margin-top:2px;color:var(--primary)}
+h4{font-family:'Manrope','DejaVu Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+p{margin:0 0 10px;max-width:70ch}
+ul,ol{margin:0 0 10px;padding-left:20px;max-width:70ch}
+li{margin:0 0 7px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono,.num,.cite,.sec,.counter .v,td .n{
+  font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1024px;margin:0 auto;padding:0 24px}
+@media (max-width:639px){.wrap{padding:0 16px}}
+section{margin:44px 0}
+@media (min-width:1025px){section{margin:56px 0}}
+
+/* ---------- шапка ---------- */
+.hero{padding:44px 0 6px}
+.eyebrow{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--primary);margin-bottom:14px}
+.lead{font-size:16.5px;line-height:1.6;max-width:70ch;margin:16px 0 0}
+.metaline{font-size:12.5px;color:var(--muted);margin-top:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{font-size:12.5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:5px 12px;color:var(--ink)}
+.nav a:hover{border-color:var(--primary);text-decoration:none}
+.counters{display:grid;gap:10px;margin-top:22px}
+@media (min-width:1025px){.counters{grid-template-columns:1.3fr 1fr}}
+.counter{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+  display:flex;align-items:baseline;gap:12px;box-shadow:var(--shadow);min-width:0}
+.counter .v{font-size:22px;font-weight:500;color:var(--primary);white-space:nowrap}
+.counter .k{font-size:13px;color:var(--ink)}
+.counter.wide{grid-column:1/-1}
+
+/* ---------- секции и карточки ---------- */
+.sec-head{display:flex;gap:11px;align-items:center;margin-bottom:6px}
+.sec-head svg{color:var(--primary);flex:none}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:8px 0 14px;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow);min-width:0}
+.card + .card{margin-top:16px}
+.grid2,.grid-2-1{display:grid;gap:16px;margin-top:16px}
+.grid2 > .card,.grid-2-1 > .card{margin-top:0}
+@media (min-width:1025px){
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid-2-1{grid-template-columns:1.45fr 1fr}
+}
+
+/* ---------- числа с подписями ---------- */
+.facts{display:grid;gap:10px;margin-top:14px}
+@media (min-width:1025px){.facts.cols2{grid-template-columns:1fr 1fr}}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.fact .num{font-size:19px;font-weight:500;color:var(--primary);line-height:1.2}
+.fact .cap{font-size:12.6px;color:var(--muted);margin-top:5px;line-height:1.45}
+a.cite{font-size:.82em;color:var(--primary);background:var(--primary-soft);border-radius:4px;
+  padding:1px 5px;white-space:nowrap}
+a.cite:hover{background:var(--primary);color:#fff;text-decoration:none}
+a.sec{font-size:.82em;color:var(--primary);border-bottom:1px dotted var(--primary);white-space:nowrap}
+.model{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:10.5px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:4px;
+  padding:1px 6px;white-space:nowrap}
+.gap{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+
+/* ---------- таблицы ---------- */
+.tbl-wrap{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.2px;min-width:520px}
+th{text-align:left;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;
+  padding:0 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+td b{font-weight:600}
+td .n{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+
+/* ---------- графики ---------- */
+.fig{margin:16px 0 0}
+.fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface)}
+.fig figcaption{font-size:12.4px;color:var(--muted);margin-top:8px;line-height:1.5;max-width:70ch}
+
+/* ---------- выноски ---------- */
+.note{font-size:12.6px;color:var(--muted);margin-top:12px;line-height:1.5;max-width:70ch}
+.h3src{font-size:12.2px;color:var(--muted);margin:8px 0 0;line-height:1.45;max-width:70ch}
+.callout{background:var(--primary-soft);border:1px solid rgba(47,111,94,.22);border-radius:14px;
+  padding:14px 16px;margin-top:14px}
+.callout.warn{background:var(--accent-soft);border-color:rgba(201,123,63,.28)}
+.callout .h{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+.callout.warn .h{color:var(--accent)}
+.callout p{margin:0;font-size:13.6px}
+
+/* ---------- методология и подвал ---------- */
+.method{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:var(--shadow)}
+.method h2{margin-bottom:16px}
+.method-grid{display:grid;gap:18px}
+@media (min-width:1025px){.method-grid{grid-template-columns:1fr 1fr}}
+.method-grid h3{font-size:15px;color:var(--primary);margin-bottom:6px}
+.method-grid p,.method-grid li{font-size:13.6px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 56px;color:var(--muted);
+  font-size:12.8px;line-height:1.6}
+footer a{color:var(--primary)}
+
+/* --- вариант два: интерактивные графики --- */
+.chartbox{position:relative;height:340px;margin:6px 0 10px}
+.chartbox.tall{height:420px}
+.chartnote{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 4px}
+.regtable{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.regtable th{background:var(--primary);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.regtable td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.regtable tr:nth-child(even) td{background:#faf8f4}
+.regtable .form{font-weight:600}
+.v2banner{background:var(--primary-soft);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin:0 0 18px;font-size:14px;line-height:1.5}
+.v2banner a{color:var(--primary)}
+
+</style>
+</head>
+<body>
+<div class="v2banner"><b>Вариант два.</b> Та же страница, но графики интерактивные (Chart.js): наведение показывает значения, легенда включает и выключает слои. Вариант один — <a href="../plywood-b2c/">здесь</a>.</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Исследование · Москва и ближайшее Подмосковье · 2024–2026</div>
+  <h1>Изделия из фанеры для конечного пользователя: второй денежный поток для столярного цеха</h1>
+  <p class="lead">Ниша существует, но это не «дополнительное направление», а набор из трёх принципиально разных экономик, и только одна из них доступна малому цеху как второй денежный поток.
+    <a class="sec" href="report.html#экспресс-резюме">Экспресс-резюме</a></p>
+  <div class="metaline">Дата сбора данных 12.12.2026 · редакция 2.0 · читатель — владелец столярного цеха</div>
+
+  <nav class="nav" aria-label="Разделы страницы">
+    <a href="#answer">Главный ответ</a>
+    <a href="#market">Рынок</a>
+    <a href="#platform">Площадка и себестоимость</a>
+    <a href="#money">ТЭО и регуляторика</a>
+    <a href="#action">Что делать</a>
+    <a href="#method">Методология</a>
+  </nav>
+
+  <div class="counters">
+    <div class="counter"><span class="v">567</span><span class="k">записей в логе источников</span></div>
+    <div class="counter"><span class="v">548</span><span class="k">уникальных URL</span></div>
+    <div class="counter"><span class="v">209</span><span class="k">уникальных цитат в тексте отчёта</span></div>
+    <div class="counter"><span class="v">11</span><span class="k">под-тем исследования</span></div>
+    <div class="counter wide"><span class="v">7</span><span class="k">графиков</span></div>
+  </div>
+  <p class="note">Счётчики пересчитаны по файлам проекта: <a href="sources.html">SOURCES_LOG.md</a> — 567 записей
+    и 548 уникальных URL в заголовках записей; <a href="report.html">REPORT.md</a> — 209 уникальных цитат;
+    <a class="sec" href="report.html#1-1-что-исследовано">11 под-тем</a>;
+    7 графиков: 6 интерактивных (Chart.js) и 1 таблица.</p>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 1. ГЛАВНЫЙ ОТВЕТ ================= -->
+<section id="answer">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg>
+    <h2>Главный ответ</h2>
+  </div>
+
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Да, но не как замена основному направлению: 6–12 млн ₽/год при трёх обязательных условиях</h3>
+    <p class="h3src">Источник тезиса: <a class="sec" href="report.html#6-1-прямой-ответ-на-исходный-вопрос">§6.1</a></p>
+    <p>Направление жизнеспособно как дополнительный поток: 300–500 изделий в месяц — это сценарии «База» — «Оптимист»
+      <a class="sec" href="report.html#6-1-прямой-ответ-на-исходный-вопрос">§6.1</a>.
+      Запускается только при выполнении всех трёх условий одновременно.</p>
+
+    <div class="facts cols2">
+      <div class="fact">
+        <div class="num">6–12 млн ₽/год</div>
+        <div class="cap">Дополнительная выручка направления <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#6-1-прямой-ответ-на-исходный-вопрос">§6.1</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">227–455 шт/мес</div>
+        <div class="cap">Тот же ориентир в штуках при чеке 2 200 ₽ <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#3-6-sam-и-som-сколько-реально-может-взять-один-цех">§3.6</a></div>
+      </div>
+    </div>
+
+    <h4>Три обязательных условия</h4>
+    <ol>
+      <li><b>Продуктовый фильтр по отношению цены к объёму.</b> Только изделия, у которых цена ≥ 300 ₽ × объём упаковки
+        в литрах; практически — до 15 л при цене от 4 500 ₽
+        <a class="cite" href="sources.html#src-B57">B57</a>. Всё, что объёмнее, — в прямой канал: Авито, свой сайт,
+        заказ, локальные ярмарки.</li>
+      <li><b>Конкуренция в качестве, а не в цене.</b> Комплектность, кромка, торцы, упаковка, инструкция — семь болей
+        покупателей <a class="sec" href="report.html#2-8-боль-покупателей-семь-системных-дефектов-и-что-это-значит-для-цеха">§2.8</a>,
+        <a class="cite" href="sources.html#src-A73">A73</a>–A80. Это и есть дешёвое конкурентное преимущество.</li>
+      <li><b>Объём не ниже 400 шт/мес.</b> Ниже — минус: 400 изделий в месяц при часе ручной работы 450 ₽
+        <a class="cite" href="sources.html#src-B59">B59</a> требуют роботизации операций или узкой линейки из 2–3 SKU.</li>
+    </ol>
+
+    <h4>Чего направление не может</h4>
+    <ul>
+      <li>Заменить основной бизнес цеха: 0,8–1,7 % рынка даже при 500 шт/мес
+        <span class="model">модельная оценка</span> ·
+        <a class="sec" href="report.html#3-6-sam-и-som-сколько-реально-может-взять-один-цех">§3.6</a></li>
+      <li>Продавать на маркетплейсе крупные конструкции — домики, детские спортивные комплексы, мангальные зоны ·
+        <a class="sec" href="report.html#6-1-прямой-ответ-на-исходный-вопрос">§6.1</a></li>
+      <li>Выйти в теплицы и мангальные зоны: там нет ни фанеры, ни спроса на фанеру —
+        <span class="gap">пробел в данных A-GAP-1, A-GAP-2</span> ·
+        <a class="sec" href="report.html#2-10-конкурентное-поле-кто-уже-в-нише">§2.10</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 2. РЫНОК ================= -->
+<section id="market">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+    <h2>Рынок: что продаётся и сколько это стоит</h2>
+  </div>
+  <p class="sec-sub">Ниша распадается на два рынка с разной экономикой; цеху доступен только первый.</p>
+
+  <div class="grid-2-1">
+    <!-- карточка 2 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>
+        Под одной вывеской два разных рынка: цеху доступен только серийный мелкоштучный B2C</h3>
+      <p>Граница проведена по цене единицы и по модели продажи: самосборный товар против проекта под участок
+        <a class="sec" href="report.html#2-3-разделение-рынка-два-разных-рынка-под-одной-вывеской">§2.3</a>.
+        Во втором рынке цех может работать лишь как субподрядчик по раскрою и сборке.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Признак</th><th>Серийный мелкоштучный B2C</th><th>Крупные конструкции «под ключ»</th><th>Источник</th></tr></thead>
+          <tbody>
+            <tr><td>Цена единицы</td><td><span class="n">40 ₽ – 31 000 ₽</span></td><td><span class="n">69 700 – 640 942 ₽</span></td>
+              <td><a class="cite" href="sources.html#src-A31">A31</a> <a class="cite" href="sources.html#src-A40">A40</a> <a class="cite" href="sources.html#src-A32">A32</a> <a class="cite" href="sources.html#src-A35">A35</a></td></tr>
+            <tr><td>Модель продажи</td><td>Самосборный или сборочный товар</td><td>Проект под участок или организацию</td>
+              <td><a class="sec" href="report.html#2-3-разделение-рынка-два-разных-рынка-под-одной-вывеской">§2.3</a></td></tr>
+            <tr><td>Канал</td><td>Маркетплейсы, Авито</td><td>Прямые продажи, тендеры, садовые центры</td>
+              <td><a class="sec" href="report.html#2-3-разделение-рынка-два-разных-рынка-под-одной-вывеской">§2.3</a></td></tr>
+            <tr><td>Ценообразование</td><td>Понятная полка, промо-конкуренция</td><td>«Цена по запросу»</td>
+              <td><span class="gap">пробел в данных A-GAP-5</span></td></tr>
+            <tr><td>Ключевой риск</td><td>Логистика, возвраты, демпинг</td><td>Монтаж, ответственность, гарантия</td>
+              <td><a class="sec" href="report.html#2-3-разделение-рынка-два-разных-рынка-под-одной-вывеской">§2.3</a></td></tr>
+            <tr><td>Регуляторика</td><td>Декларация или отказное письмо</td><td>Декларация/сертификат по ТР 042/2017</td>
+              <td><a class="cite" href="sources.html#src-C1">C1</a></td></tr>
+            <tr><td>Конкуренты</td><td>Мелкие продавцы, часто с Китая</td><td>Региональные фабрики, садовые центры</td>
+              <td><a class="sec" href="report.html#2-3-разделение-рынка-два-разных-рынка-под-одной-вывеской">§2.3</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig">
+        <div class="chartbox tall"><canvas id="c-corridors"></canvas></div><p class="chartnote">Диапазоны цен по категориям, логарифмическая шкала. Кухонные корпуса (18 000–46 999 ₽/пог. м) исключены: это цена погонного метра, а не единицы. Источники: A31, A45, A46, A51, A54, A56, A58, A65, A67, A69, A70, A32, A35.</p>
+        <figcaption>Ценовые коридоры B2C-изделий из фанеры, Москва/МО, 2025–2026: наблюдаемый диапазон и середина
+          диапазона по фактическим карточкам, а не по прайсам производителей
+          <a class="sec" href="report.html#2-2-продуктовые-категории-что-реально-продаётся-конечному-покупателю">§2.2</a>.
+          Источники: <a class="cite" href="sources.html#src-A31">A31</a> <a class="cite" href="sources.html#src-A37">A37</a>
+          <a class="cite" href="sources.html#src-A39">A39</a> <a class="cite" href="sources.html#src-A42">A42</a>
+          <a class="cite" href="sources.html#src-A45">A45</a> <a class="cite" href="sources.html#src-A51">A51</a>
+          <a class="cite" href="sources.html#src-A52">A52</a> <a class="cite" href="sources.html#src-A54">A54</a>
+          <a class="cite" href="sources.html#src-A55">A55</a> <a class="cite" href="sources.html#src-A56">A56</a>
+          <a class="cite" href="sources.html#src-A58">A58</a> <a class="cite" href="sources.html#src-A64">A64</a>
+          <a class="cite" href="sources.html#src-A65">A65</a> <a class="cite" href="sources.html#src-A67">A67</a>
+          <a class="cite" href="sources.html#src-A69">A69</a> <a class="cite" href="sources.html#src-A70">A70</a>
+          <a class="cite" href="sources.html#src-A32">A32</a> <a class="cite" href="sources.html#src-A34">A34</a>
+          <a class="cite" href="sources.html#src-A35">A35</a>.</figcaption>
+      </figure>
+    </div>
+
+    <!-- карточка 3 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
+        Теплиц и мангальных зон из фанеры как B2C-товара нет: 0 производителей</h3>
+      <p class="h3src">Источник тезиса: <span class="gap">пробел в данных A-GAP-1, A-GAP-2</span> ·
+        <a class="sec" href="report.html#приложение-г-пробелы-и-что-проверить-дальше">Приложение Г</a></p>
+      <p>Это не «свободная ниша», а отсутствие спроса: рынок занят поликарбонатом, брусом и металлом, а фанера там
+        только комплектующая.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">0 производителей</div>
+          <div class="cap">Ни одного производителя или магазина в Москве и МО —
+            <span class="gap">пробел в данных A-GAP-1, A-GAP-2</span> ·
+            <a class="sec" href="report.html#приложение-г-пробелы-и-что-проверить-дальше">Приложение Г</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">9 920 ₽</div>
+          <div class="cap">Теплица из поликарбоната «Дачная Двойка» — нижняя граница рынка ·
+            <a class="cite" href="sources.html#src-A86">A86</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">314 400–818 400 ₽</div>
+          <div class="cap">Теплица из бруса, 42–45 тыс. ₽/м² ·
+            <a class="cite" href="sources.html#src-A86">A86</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">54 990–1 200 000 ₽</div>
+          <div class="cap">Мангальная зона из металла ·
+            <a class="cite" href="sources.html#src-A88">A88</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">26 250–553 500 ₽</div>
+          <div class="cap">Стационарные мангалы из стали 4/6/8 мм ·
+            <a class="cite" href="sources.html#src-A89">A89</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">155 523–926 276 ₽</div>
+          <div class="cap">Мангальные зоны из массива ·
+            <a class="cite" href="sources.html#src-A35">A35</a></div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="h">Вывод отчёта</div>
+        <p>Фанера присутствует лишь как комплектующая — «панели столешниц», и цена там по запросу
+          <a class="cite" href="sources.html#src-A90">A90</a>. Направление цеху не занять
+          <a class="sec" href="report.html#г-1-пробелы-в-данных-что-найти-не-удалось">Приложение Г.1</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- карточка 7 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>
+        Сырья хватит: выпуск 3,2 млн м³ при мощностях 6,2 млн м³, но цена листа разбросана в 2,5 раза</h3>
+      <p class="h3src">Источник тезиса: <a class="cite" href="sources.html#src-A3">A3</a>
+        <a class="cite" href="sources.html#src-A12">A12</a> <a class="cite" href="sources.html#src-A25">A25</a>
+        <a class="cite" href="sources.html#src-D3">D3</a> <a class="cite" href="sources.html#src-D4">D4</a> ·
+        <a class="sec" href="report.html#2-1-сырьевая-база-фанера-есть-и-её-избыток">§2.1</a></p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">3,2 млн м³</div>
+          <div class="cap">Производство фанеры в РФ в 2025 году, −6,5 % г/г ·
+            <a class="cite" href="sources.html#src-A3">A3</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">3 425 тыс. м³</div>
+          <div class="cap">Производство фанеры в РФ в 2024 году, +5,1 % г/г ·
+            <a class="cite" href="sources.html#src-A2">A2</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">6,2 млн м³</div>
+          <div class="cap">Мощности при спросе 3,6 млн м³ — профицит более чем в 1,7 раза ·
+            <a class="cite" href="sources.html#src-A12">A12</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">40,5 тыс. ₽/м³</div>
+          <div class="cap">Средняя цена производителей фанеры ·
+            <a class="cite" href="sources.html#src-A9">A9</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">1 700–4 220 ₽/лист</div>
+          <div class="cap">ФСФ 18 мм 1220×2440: от 4/4 НШ до 1/2 Ш2 ·
+            <a class="cite" href="sources.html#src-D4">D4</a> <a class="cite" href="sources.html#src-A25">A25</a>
+            <a class="cite" href="sources.html#src-D3">D3</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">до −2 300 ₽ на лист</div>
+          <div class="cap">Вектор: сорт выбирается по видимости детали — до 40 % фанерной части себестоимости
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#2-1-сырьевая-база-фанера-есть-и-её-избыток">§2.1</a></div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Сорт / формат</th><th>Цена, ₽/лист</th><th>Источник</th></tr></thead>
+          <tbody>
+            <tr><td>ФСФ 18 мм 1220×2440, берёза 4/4 НШ</td><td><span class="n">1 932</span></td><td><a class="cite" href="sources.html#src-D2">D2</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, берёза 4/4 НШ</td><td><span class="n">1 972</span> (= 662 ₽/м²)</td><td><a class="cite" href="sources.html#src-A23">A23</a> <a class="cite" href="sources.html#src-D1">D1</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, берёза 4/4</td><td><span class="n">1 700</span></td><td><a class="cite" href="sources.html#src-D4">D4</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, 4/4</td><td><span class="n">2 500</span></td><td><a class="cite" href="sources.html#src-B68">B68</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, 4/4</td><td><span class="n">2 690</span></td><td><a class="cite" href="sources.html#src-A26">A26</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, 1/2 Ш2</td><td><span class="n">4 220</span></td><td><a class="cite" href="sources.html#src-A25">A25</a> <a class="cite" href="sources.html#src-D3">D3</a></td></tr>
+            <tr><td>ФСФ 18 мм 1220×2440, 3/4 Ш2</td><td><span class="n">2 510–3 000</span></td><td><a class="cite" href="sources.html#src-A25">A25</a> <a class="cite" href="sources.html#src-D2">D2</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Разброс объясняется не наценкой, а сортом, шлифовкой, форматом листа и объёмом закупки.
+        Практическое правило: для невидимых деталей — 4/4 нешлифованная по нижней границе, для лицевых — 1/2
+        шлифованная либо ламинированная
+        <a class="sec" href="report.html#2-1-сырьевая-база-фанера-есть-и-её-избыток">§2.1</a>.</p>
+
+      <figure class="fig">
+        <div class="chartbox"><canvas id="c-plywood"></canvas></div><p class="chartnote">Выпуск фанеры в РФ, млн м³, и одна точка цены производителей за 2025 год. Источники: A1, A2, A3, A9.</p>
+        <figcaption>Производство фанеры в России и цена производителей: 2024 — +5,1 % г/г, 2025 — −6,5 % (данные
+          Росстата). Источники: <a class="cite" href="sources.html#src-A1">A1</a>
+          <a class="cite" href="sources.html#src-A2">A2</a> <a class="cite" href="sources.html#src-A3">A3</a>
+          <a class="cite" href="sources.html#src-A9">A9</a> <a class="cite" href="sources.html#src-A12">A12</a>.</figcaption>
+      </figure>
+    </div>
+
+    <!-- карточка 11 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>
+        Объём рынка — модельная оценка 0,4–1,6 млрд ₽/год с разбросом методик более чем на порядок</h3>
+      <p class="h3src">Источник тезиса: <a class="sec" href="report.html#3-5-сведение">§3.5</a></p>
+      <p>Официальных данных по продажам B2C-изделий из фанеры не существует: каждая методика — цепочка «измеренная
+        величина × модельные доли», измерен только первый шаг
+        <a class="sec" href="report.html#3-расчёт-объёма-рынка-модель">§3</a>.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Методика</th><th>Диапазон, млн ₽/год</th><th>Надёжность</th></tr></thead>
+          <tbody>
+            <tr><td>A — сверху вниз через DIY и маркетплейсы</td><td><span class="n">416 – 1 561</span></td><td>Средняя: только первый шаг измерен</td></tr>
+            <tr><td>B — снизу вверх через Авито</td><td><span class="n">6 – 81</span></td><td>Низкая: три модельных шага подряд</td></tr>
+            <tr><td>C — через SKU-полку Ozon</td><td><span class="n">22 – 136</span></td><td>Низкая: не знаем ни числа категорий, ни sell-through</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Все три диапазона — <span class="model">модельная оценка</span> ·
+        <a class="sec" href="report.html#3-5-сведение">§3.5</a>. Разброс между методиками — прямое следствие отсутствия
+        публичной статистики, а не ошибка расчёта.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">0,4–1,6 млрд ₽/год</div>
+          <div class="cap">Рабочая оценка для планирования по методике A; планировать по нижней половине диапазона
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#3-5-сведение">§3.5</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">867,4 млрд ₽</div>
+          <div class="cap">Оборот маркетплейсов в DIY-сегменте в 2025 году, +42,5 % — единственный измеренный шаг
+            методики A · <a class="cite" href="sources.html#src-B34">B34</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">32 013 объявлений</div>
+          <div class="cap">«Мебель из фанеры» на Авито в Москве — прокси для методики B ·
+            <a class="cite" href="sources.html#src-A64">A64</a> <a class="cite" href="sources.html#src-B67">B67</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">1 013 товаров</div>
+          <div class="cap">Категория Ozon «Журнальный столик из фанеры» — прокси для методики C ·
+            <a class="cite" href="sources.html#src-A69">A69</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">0,79 %</div>
+          <div class="cap">Доля цеха при выручке 7,9 млн ₽/год и рынке 1,0 млрд ₽
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#3-6-sam-и-som-сколько-реально-может-взять-один-цех">§3.6</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">2 239 мастеров</div>
+          <div class="cap">Мебельщики на Профи.ру — ещё один прокси спроса ·
+            <a class="cite" href="sources.html#src-A71">A71</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. ПЛОЩАДКА И СЕБЕСТОИМОСТЬ ================= -->
+<section id="platform">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+    <h2>Площадка: литры, нагрузка, себестоимость</h2>
+  </div>
+  <p class="sec-sub">Площадки тарифицируют объём, а не вес, — поэтому упаковка и нагрузка канала важнее массы изделия.</p>
+
+  <div class="grid2">
+    <!-- карточка 4 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+        Правило объёма: цена не ниже 300 ₽ за литр упаковки</h3>
+      <p class="h3src">Источник тезиса: <a class="cite" href="sources.html#src-B57">B57</a> ·
+        <a class="sec" href="report.html#2-6-правило-объёма-почему-литры-а-не-килограммы">§2.6</a></p>
+      <p>Фанерное изделие лёгкое, но объёмное: площадка берёт деньги за воздух
+        <a class="sec" href="report.html#2-6-правило-объёма-почему-литры-а-не-килограммы">§2.6</a>.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">P ≥ 300 ₽ × V</div>
+          <div class="cap">Эвристика отбора SKU: 280–300 ₽ за литр транспортной упаковки ·
+            <a class="cite" href="sources.html#src-B57">B57</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">≤ 15 л при цене от 4 500 ₽</div>
+          <div class="cap">Практический порог для маркетплейса; всё, что объёмнее, — в прямой канал ·
+            <a class="sec" href="report.html#2-6-правило-объёма-почему-литры-а-не-килограммы">§2.6</a>
+            <a class="cite" href="sources.html#src-B57">B57</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">38 ₽ + 9,5 ₽/л</div>
+          <div class="cap">Логистика Wildberries: первый литр и каждый следующий ·
+            <a class="cite" href="sources.html#src-B8">B8</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">15,25 ₽/л</div>
+          <div class="cap">Логистика Ozon за каждый литр сверх трёх ·
+            <a class="cite" href="sources.html#src-B5">B5</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">42 л при 11,6 кг</div>
+          <div class="cap">Скамья-лавка 15 мм: объём упаковки против массы
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#2-6-правило-объёма-почему-литры-а-не-килограммы">§2.6</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">1 из 6 SKU</div>
+          <div class="cap">Правило проходит только настольная игра 4 мм в плоском пакете: 3,6 л при цене 2 767 ₽
+            <a class="cite" href="sources.html#src-A68">A68</a>; при средней цене категории 604 ₽
+            <a class="cite" href="sources.html#src-A31">A31</a> — не проходит, 168 ₽/л ·
+            <a class="sec" href="report.html#д-4-сводка-расчётных-результатов">Приложение Д.4</a></div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div class="h">Вывод отчёта</div>
+        <p>Правило проходит лишь один SKU из шести — и только в верхнем ценовом сегменте. Замена жёсткого короба
+          400×300×150 (18 л) на плоский пакет 400×300×30 (3,6 л) снижает порог цены с 5 040 до 1 008 ₽
+          <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#2-6-правило-объёма-почему-литры-а-не-килограммы">§2.6</a>.</p>
+      </div>
+
+      <figure class="fig">
+        <div class="chartbox"><canvas id="c-volume"></canvas></div><p class="chartnote">Цена рынка против порога 300 ₽/л упаковки. Проходит только плоский пакет 3,6 л. Источники: B57, A68, A31, A52, A65, A67.</p>
+        <figcaption>Правило объёма упаковки: минимальная цена фанерного изделия на маркетплейсе при пороге
+          280–300 ₽ за литр. Источники: <a class="cite" href="sources.html#src-B57">B57</a> (правило), тарифы
+          <a class="cite" href="sources.html#src-B8">B8</a> <a class="cite" href="sources.html#src-B5">B5</a>
+          <a class="cite" href="sources.html#src-B4">B4</a> <a class="cite" href="sources.html#src-B91">B91</a>;
+          цены — <a class="cite" href="sources.html#src-A31">A31</a> <a class="cite" href="sources.html#src-A52">A52</a>
+          <a class="cite" href="sources.html#src-A65">A65</a> <a class="cite" href="sources.html#src-A67">A67</a>
+          <a class="cite" href="sources.html#src-A68">A68</a> <a class="cite" href="sources.html#src-A69">A69</a>.</figcaption>
+      </figure>
+    </div>
+
+    <!-- карточка 5 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+        Нагрузка канала: 12–25 % площадки и 30–36 % полной нагрузки на WB против 9–13 % на Авито</h3>
+      <p class="h3src">Источник тезиса: <a class="cite" href="sources.html#src-B10">B10</a> ·
+        <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Канал</th><th>Нагрузка площадки</th><th>Полная нагрузка</th><th>Источник</th></tr></thead>
+          <tbody>
+            <tr><td>Wildberries</td><td><span class="n">12–25 %</span></td><td><span class="n">30–36 %</span> (расчёт)</td>
+              <td><a class="cite" href="sources.html#src-B10">B10</a> <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></td></tr>
+            <tr><td>Ozon (FBO)</td><td><span class="n">10–22 %</span></td><td><span class="n">25–31 %</span> (расчёт)</td>
+              <td><a class="cite" href="sources.html#src-B10">B10</a> <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></td></tr>
+            <tr><td>Яндекс Маркет</td><td><span class="n">8–20 %</span></td><td><span class="n">27–33 %</span> (расчёт)</td>
+              <td><a class="cite" href="sources.html#src-B10">B10</a> <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></td></tr>
+            <tr><td>Avito</td><td><span class="n">1–5 %</span></td><td><span class="n">9–13 %</span></td>
+              <td><a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></td></tr>
+            <tr><td>Свой сайт</td><td>переменные <span class="n">5–10 %</span> против <span class="n">25–45 %</span> на маркетплейсе</td>
+              <td><span class="n">8–16 %</span></td>
+              <td><a class="cite" href="sources.html#src-B53">B53</a> <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Три определения нагрузки смешивать нельзя: площадка = комиссия + логистика + хранение;
+        сбыт = то же + реклама + эквайринг; полная = сбыт + УСН 6 %
+        <a class="sec" href="report.html#2-5-каналы-сравнение-нагрузки">§2.5</a>. На графике ниже нагрузка показана
+        в составе «комиссия + логистика и хранение + реклама + эквайринг и налог»; расхождение с таблицей
+        зафиксировано в отчёте как пункт Н7
+        <a class="sec" href="report.html#приложение-ж-сводка-сверки-текста-и-цифр">Приложение Ж</a>.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">17 %</div>
+          <div class="cap">Комиссия Wildberries «Товары для дома, мебель, красота, спорт»; общий диапазон 9,5–25 % ·
+            <a class="cite" href="sources.html#src-B8">B8</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">10 %</div>
+          <div class="cap">Комиссия Ozon «Мебель» FBO (rFBS — 9 %) ·
+            <a class="cite" href="sources.html#src-B1">B1</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">до 5 %</div>
+          <div class="cap">Комиссия Авито Доставки в категории «Для дома и дачи» ·
+            <a class="cite" href="sources.html#src-B15">B15</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">2,50 ₽/л/сутки</div>
+          <div class="cap">Вынужденное размещение обычных товаров на Ozon; для КГТ — 0,08 ₽/л/сутки ·
+            <a class="cite" href="sources.html#src-B4">B4</a> <a class="cite" href="sources.html#src-B91">B91</a>
+            <a class="cite" href="sources.html#src-B92">B92</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">15 → 16,5 → 17,5 %</div>
+          <div class="cap">Средние комиссии площадок 2024 → 2025 → прогноз 2026; маржинальность продавца падает
+            10 → 7,5 → 6,5 % · <a class="cite" href="sources.html#src-B81">B81</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">5,8 %</div>
+          <div class="cap">Доля рекламы в выручке у продвигающихся селлеров ·
+            <a class="cite" href="sources.html#src-B19">B19</a></div>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <div class="chartbox"><canvas id="c-channels"></canvas></div><p class="chartnote">Диапазоны нагрузки по каналам: площадка и полная (с рекламой, эквайрингом и УСН). Источники: B10, B53, B19.</p>
+        <figcaption>Совокупная нагрузка канала на цену фанерного изделия: комиссия + логистика и хранение + реклама
+          + эквайринг и налог. Источники: <a class="cite" href="sources.html#src-B1">B1</a>
+          <a class="cite" href="sources.html#src-B4">B4</a> <a class="cite" href="sources.html#src-B5">B5</a>
+          <a class="cite" href="sources.html#src-B8">B8</a> <a class="cite" href="sources.html#src-B10">B10</a>
+          <a class="cite" href="sources.html#src-B11">B11</a> <a class="cite" href="sources.html#src-B15">B15</a>
+          <a class="cite" href="sources.html#src-B19">B19</a> <a class="cite" href="sources.html#src-B39">B39</a>
+          <a class="cite" href="sources.html#src-B53">B53</a> <a class="cite" href="sources.html#src-B54">B54</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="grid-2-1">
+    <!-- карточка 6 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 16h10"/><path d="M7 12h6"/><path d="M7 8h8"/></svg>
+        Себестоимость изделия: 2 585–4 575 ₽ у столика и лавки против 330–600 ₽ у мелочи</h3>
+      <p class="h3src">Источник тезиса: <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a>
+        <span class="model">модельная оценка</span></p>
+      <p>Все ставки обработки взяты из прайсов услуг; выход деталей из листа и нормы времени — модельные допущения
+        <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a>.</p>
+
+      <div class="facts cols2">
+        <div class="fact">
+          <div class="num">2 585–4 575 ₽</div>
+          <div class="cap">Себестоимость журнального столика и скамьи-лавки по модели
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">330–600 ₽</div>
+          <div class="cap">Целевая себестоимость мелочи — вектор отчёта
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">197,23 ₽/шт</div>
+          <div class="cap">Прибыль на проданную штуку в верифицированном кейсе: органайзер за 1 500 ₽ со склада WB,
+            13,1 % · <a class="cite" href="sources.html#src-B58">B58</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">555,50 ₽</div>
+          <div class="cap">Получится, если вычесть только комиссию и себестоимость, — почти втрое больше реальной
+            цифры · <a class="cite" href="sources.html#src-B58">B58</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">45–135 ₽/м.п.</div>
+          <div class="cap">Фрезеровка на ЧПУ в зависимости от толщины и объёма ·
+            <a class="cite" href="sources.html#src-D25">D25</a> <a class="cite" href="sources.html#src-D26">D26</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">50 ₽/п.м.</div>
+          <div class="cap">Раскрой до 17 мм; свыше — 60 ₽/п.м., фрезеровка — 150 ₽/п.м. ·
+            <a class="cite" href="sources.html#src-D24">D24</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">1 460 ₽</div>
+          <div class="cap">Эмаль за 750 мл (≈ 1 880 ₽/л), расход 9–12 м²/л в один слой ·
+            <a class="cite" href="sources.html#src-D13">D13</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">10 / 30 / 35 ₽/шт</div>
+          <div class="cap">Присадка: до 10 мм / 10–16 мм / 16–36 мм ·
+            <a class="cite" href="sources.html#src-D24">D24</a></div>
+        </div>
+      </div>
+
+      <p class="note">Правило отчёта: себестоимость ≤ 45 % цены минус литровые издержки
+        <a class="sec" href="report.html#приложение-и-реестр-правил-и-формул">Приложение И</a>. Переход из убытка
+        −1 250…−2 159 ₽/шт в плюс — <span class="model">модельная оценка</span>
+        <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a>.</p>
+
+      <figure class="fig">
+        <div class="chartbox"><canvas id="c-cost"></canvas></div><p class="chartnote">Модельная себестоимость четырёх изделий, ₽. Источники ставок: D24, D25, D27, D13, B59.</p>
+        <figcaption>Модельная себестоимость типовых изделий из фанеры: фанера, резка, кромление, присадка, ЛКП,
+          упаковка, работа, шлифовка. Выход деталей из листа 65 % и нормы времени — модельные допущения.
+          Источники: <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a>;
+          прайсы услуг <a class="cite" href="sources.html#src-D24">D24</a>
+          <a class="cite" href="sources.html#src-D25">D25</a> <a class="cite" href="sources.html#src-D26">D26</a>
+          <a class="cite" href="sources.html#src-D27">D27</a>, ЛКП
+          <a class="cite" href="sources.html#src-D13">D13</a>, ставка часа
+          <a class="cite" href="sources.html#src-B59">B59</a>.</figcaption>
+      </figure>
+    </div>
+
+    <!-- карточка 10 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4"/><path d="M12 17.4v.2"/></svg>
+        85 % возвратов — не заводской брак: переупаковка снизила их с 25 % до 9 %</h3>
+      <p class="h3src">Источник тезиса: <a class="cite" href="sources.html#src-B27">B27</a></p>
+      <p>Семь системных дефектов — это функции кромления, присадки, контроля комплектности и упаковки, то есть
+        ровно те операции, где цех может обойти массового конкурента
+        <a class="sec" href="report.html#2-8-боль-покупателей-семь-системных-дефектов-и-что-это-значит-для-цеха">§2.8</a>.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">85 %</div>
+          <div class="cap">Возвратов происходят не из-за заводского брака, а из-за упаковки, фото, выбора и перевозки ·
+            <a class="cite" href="sources.html#src-B27">B27</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">25 % → 9 %</div>
+          <div class="cap">Логистические возвраты после переупаковки более 80 % товаров ·
+            <a class="cite" href="sources.html#src-B27">B27</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">31 % / 22 %</div>
+          <div class="cap">Продавцы теряли товар при доставке / сообщали о повреждении ·
+            <a class="cite" href="sources.html#src-B28">B28</a></div>
+        </div>
+        <div class="fact">
+          <div class="num">≈ 80 ₽/изд.</div>
+          <div class="cap">Эффект переупаковки и ОТК при чеке 2 200 ₽
+            <span class="model">модельная оценка</span> ·
+            <a class="sec" href="report.html#2-8-боль-покупателей-семь-системных-дефектов-и-что-это-значит-для-цеха">§2.8</a></div>
+        </div>
+      </div>
+
+      <h4>Семь системных дефектов</h4>
+      <ol>
+        <li>Хрупкость мелких деталей при извлечении из листа ·
+          <a class="cite" href="sources.html#src-A75">A75</a> <a class="cite" href="sources.html#src-A74">A74</a>
+          <a class="cite" href="sources.html#src-A76">A76</a></li>
+        <li>Некомплектность поставки ·
+          <a class="cite" href="sources.html#src-A74">A74</a> <a class="cite" href="sources.html#src-A76">A76</a>
+          <a class="cite" href="sources.html#src-A78">A78</a></li>
+        <li>Подгонка пазов и качество присадки ·
+          <a class="cite" href="sources.html#src-A77">A77</a> <a class="cite" href="sources.html#src-A78">A78</a></li>
+        <li>Кромка: отклеивается и разбухает, главный страх — расслоение торцов ·
+          <a class="cite" href="sources.html#src-A80">A80</a> <a class="cite" href="sources.html#src-A79">A79</a>
+          <a class="cite" href="sources.html#src-A73">A73</a></li>
+        <li>Обработка торцов и поверхностей: сколы, шершавость ·
+          <a class="cite" href="sources.html#src-A78">A78</a> <a class="cite" href="sources.html#src-A80">A80</a></li>
+        <li>Упаковка: пятислойный гофрокартон обязателен для товаров свыше 15 кг ·
+          <a class="cite" href="sources.html#src-A76">A76</a> <a class="cite" href="sources.html#src-B31">B31</a></li>
+        <li>Запах и пыль фанеры ·
+          <a class="cite" href="sources.html#src-A75">A75</a> <a class="cite" href="sources.html#src-B52">B52</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. ТЭО И РЕГУЛЯТОРИКА ================= -->
+<section id="money">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6l8-3z"/></svg>
+    <h2>ТЭО и регуляторика</h2>
+  </div>
+  <p class="sec-sub">Экономика направления сходится только выше точки безубыточности, а регуляторный барьер зависит от вида изделия, а не от материала.</p>
+
+  <!-- карточка 8 -->
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      ТЭО сходится только выше 397 шт/мес: при 500 шт/мес прибыль +246 150 ₽/мес</h3>
+    <p class="h3src">Источник тезиса: <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a>
+      <span class="model">модельная оценка</span></p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Показатель</th><th>Пессимист</th><th>База</th><th>Оптимист</th></tr></thead>
+        <tbody>
+          <tr><td>Выпуск</td><td><span class="n">150 шт/мес</span></td><td><span class="n">300 шт/мес</span></td><td><span class="n">500 шт/мес</span></td></tr>
+          <tr><td>Средний чек</td><td><span class="n">1 500 ₽</span></td><td><span class="n">2 200 ₽</span></td><td><span class="n">2 800 ₽</span></td></tr>
+          <tr><td>Себестоимость</td><td><span class="n">600 ₽</span></td><td><span class="n">450 ₽</span></td><td><span class="n">380 ₽</span></td></tr>
+          <tr><td>Нагрузка площадки</td><td><span class="n">30 %</span></td><td><span class="n">27 %</span></td><td><span class="n">24 %</span></td></tr>
+          <tr><td>Выручка</td><td><span class="n">225 000 ₽/мес</span></td><td><span class="n">660 000 ₽/мес</span></td><td><span class="n">1 400 000 ₽/мес</span></td></tr>
+          <tr><td>Валовая прибыль</td><td><span class="n">43 875 ₽/мес</span></td><td><span class="n">291 000 ₽/мес</span></td><td><span class="n">766 150 ₽/мес</span></td></tr>
+          <tr><td>ФОТ + аренда</td><td><span class="n">270 000 ₽</span></td><td><span class="n">385 000 ₽</span></td><td><span class="n">520 000 ₽</span></td></tr>
+          <tr><td><b>Прибыль</b></td><td><span class="n"><b>−226 125 ₽/мес</b></span></td><td><span class="n"><b>−94 000 ₽/мес</b></span></td><td><span class="n"><b>+246 150 ₽/мес</b></span></td></tr>
+          <tr><td>Прибыль в год</td><td><span class="n">−2,7 млн ₽</span></td><td><span class="n">−1,1 млн ₽</span></td><td><span class="n">+2,95 млн ₽</span></td></tr>
+          <tr><td>Инвестиции</td><td><span class="n">900 тыс. ₽</span></td><td><span class="n">900 тыс. ₽</span></td><td><span class="n">1 200 тыс. ₽</span></td></tr>
+          <tr><td>Окупаемость</td><td>не окупается</td><td>не окупается</td><td><span class="n">4,9 мес</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Все строки таблицы — <span class="model">модельная оценка</span> ·
+      <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a>. Инвестиции «Оптимиста» —
+      сценарий 1 плюс склад и оснастка под 500 шт/мес.</p>
+
+    <div class="facts cols2">
+      <div class="fact">
+        <div class="num">397 шт/мес</div>
+        <div class="cap">Точка безубыточности при параметрах сценария «База»: выручка ≈ 873 тыс. ₽/мес, маржа
+          с переменных затрат 970 ₽/шт <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">4,9 мес</div>
+        <div class="cap">Окупаемость оборудования при 500 шт/мес <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">142 821 ₽/мес</div>
+        <div class="cap">Независимая модель «один человек на CO₂-станке»: 738 ключниц/мес при выручке
+          745 380 ₽/мес · <a class="cite" href="sources.html#src-B59">B59</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">+97 000 ₽/мес</div>
+        <div class="cap">Эффект 100 дополнительных изделий сверх точки безубыточности
+          <span class="model">модельная оценка</span> ·
+          <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a></div>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <div class="chartbox"><canvas id="c-teo"></canvas></div><p class="chartnote">Прибыль цеха по трём сценариям, тыс. ₽/мес. Модельная оценка, расчёт — §6.5.</p>
+      <figcaption>ТЭО дополнительного направления для столярного цеха (Москва/МО): три сценария и кривая прибыли при
+        параметрах сценария «База». Расчёт _raw/calc.py. Источники:
+        <a class="cite" href="sources.html#src-B8">B8</a> <a class="cite" href="sources.html#src-B15">B15</a>
+        <a class="cite" href="sources.html#src-B19">B19</a> <a class="cite" href="sources.html#src-B27">B27</a>
+        <a class="cite" href="sources.html#src-B34">B34</a> <a class="cite" href="sources.html#src-B59">B59</a>
+        <a class="cite" href="sources.html#src-D28">D28</a> <a class="cite" href="sources.html#src-D35">D35</a>
+        <a class="cite" href="sources.html#src-D37">D37</a>.</figcaption>
+    </figure>
+  </div>
+
+  <!-- карточка 9 -->
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      Регуляторный барьер зависит от вида изделия: отказное письмо от 3 500 ₽ против сертификата от 58 500 ₽</h3>
+    <p class="h3src">Источник тезиса: <a class="cite" href="sources.html#src-C37">C37</a>
+      <a class="cite" href="sources.html#src-C45">C45</a> ·
+      <a class="sec" href="report.html#2-9-регуляторика-барьер-зависит-от-вида-изделия-а-не-от-материала">§2.9</a></p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Вид изделия</th><th>Форма подтверждения</th><th>Стоимость и срок</th><th>Источник</th></tr></thead>
+        <tbody>
+          <tr><td>Стеллаж, полка, шкаф, тумба, этажёрка (ТР ТС 025/2012)</td><td>декларация</td><td><span class="n">от 12 000 ₽</span>, 3–7 дней</td>
+            <td><a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-C48">C48</a></td></tr>
+          <tr><td>Стол, скамья, табурет, банкетка, пуф (ТР ТС 025/2012)</td><td>декларация</td><td><span class="n">от 12 000 ₽</span>, 3–7 дней</td>
+            <td><a class="cite" href="sources.html#src-C47">C47</a></td></tr>
+          <tr><td>Детская мебель (ТР ТС 025/2012 + ТР ТС 007/2011)</td><td>сертификат + декларация</td><td><span class="n">от 22 000–25 000 ₽</span>, 7–20 дней</td>
+            <td><a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-C48">C48</a> <a class="cite" href="sources.html#src-C13">C13</a></td></tr>
+          <tr><td>Игровой домик, песочница, лабиринт (ТР ЕАЭС 042/2017)</td><td>декларация</td><td><span class="n">от 10 000 ₽</span>, от 1 рабочего дня</td>
+            <td><a class="cite" href="sources.html#src-C45">C45</a></td></tr>
+          <tr><td>Горки, качели, карусели, игровые комплексы (ТР ЕАЭС 042/2017)</td><td>сертификат</td><td><span class="n">от 58 500–155 000 ₽</span>, 2–5 недель</td>
+            <td><a class="cite" href="sources.html#src-C45">C45</a> <a class="cite" href="sources.html#src-C46">C46</a></td></tr>
+          <tr><td>Будка, домик, вольер, лежанка для животных</td><td>отказное письмо</td><td><span class="n">от 3 500–5 670 ₽</span>, 1–2 дня</td>
+            <td><a class="cite" href="sources.html#src-C37">C37</a> <a class="cite" href="sources.html#src-C38">C38</a> <a class="cite" href="sources.html#src-C40">C40</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Полная карта по видам изделий — <a class="sec" href="report.html#приложение-б-регуляторная-карта-вид-изделия-форма-подтверждения">Приложение Б</a>.</p>
+
+    <div class="facts cols2">
+      <div class="fact">
+        <div class="num">12 000 ₽</div>
+        <div class="cap">Декларация на бытовую мебель — полка за 1 066 ₽ требует пакета документов дороже самого товара ·
+          <a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-A47">A47</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">3 500–5 670 ₽</div>
+        <div class="cap">Отказное письмо для изделий для животных за 1–2 дня — самый низкий барьер в нише ·
+          <a class="cite" href="sources.html#src-C37">C37</a> <a class="cite" href="sources.html#src-C38">C38</a>
+          <a class="cite" href="sources.html#src-C40">C40</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">700 000–1 000 000 ₽</div>
+        <div class="cap">Штраф для ЮЛ по ст. 14.46 ч. 2 КоАП — маркировка ЕАС неподтверждённой продукции ·
+          <a class="cite" href="sources.html#src-C20">C20</a></div>
+      </div>
+      <div class="fact">
+        <div class="num">01.04.2027</div>
+        <div class="cap">Нанесение кодов маркировки товаров для дома и интерьера; мебели в перечне пока нет ·
+          <a class="cite" href="sources.html#src-C25">C25</a> <a class="cite" href="sources.html#src-C27">C27</a>
+          <a class="cite" href="sources.html#src-C28">C28</a></div>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <table class="regtable"><thead><tr><th>Вид изделия</th><th>Норматив</th><th>Форма</th><th>Стоимость и срок</th></tr></thead><tbody><tr><td>Стеллаж, полка, шкаф, тумба, этажёрка</td><td>ТР ТС 025/2012, прил. 1 п. 2.5</td><td class="form">декларация</td><td>от 12 000 ₽, 3–7 дней <a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-C48">C48</a></td></tr><tr><td>Стол, скамья, табурет, банкетка, пуф</td><td>ТР ТС 025/2012, прил. 1 п. 2.1–2.2</td><td class="form">декларация</td><td>от 12 000 ₽, 3–7 дней <a class="cite" href="sources.html#src-C47">C47</a></td></tr><tr><td>Детская мебель</td><td>ТР ТС 025/2012 п. 2.6 + ТР ТС 007/2011</td><td class="form">сертификат + декларация</td><td>сертификат от 22 000–25 000 ₽, 7–20 дней; декларация по 007/2011 — 3 или 5 лет <a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-C48">C48</a></td></tr><tr><td>Игровой домик, песочница, лабиринт</td><td>ТР ЕАЭС 042/2017, прил. 4</td><td class="form">декларация</td><td>от 10 000 ₽, от 1 раб. дня <a class="cite" href="sources.html#src-C45">C45</a></td></tr><tr><td>Горки, качели, карусели, игровые комплексы</td><td>ТР ЕАЭС 042/2017, прил. 3</td><td class="form">сертификат</td><td>от 58 500–155 000 ₽, 2–5 недель <a class="cite" href="sources.html#src-C45">C45</a> <a class="cite" href="sources.html#src-C46">C46</a></td></tr><tr><td>Будка, домик, вольер, лежанка для животных</td><td>ни один ТР; не входят в перечни ПП РФ № 2425 и № 982</td><td class="form">отказное письмо</td><td>от 3 500–5 670 ₽, 1–2 дня <a class="cite" href="sources.html#src-C37">C37</a> <a class="cite" href="sources.html#src-C38">C38</a></td></tr><tr><td>Велопарковка, велостойка</td><td>ПП Москвы № 623-ПП п. 8.2.7</td><td class="form">нет формы</td><td>норма ≤ 0,6 кв. м (одно колесо) / ≤ 0,9 кв. м (два) <a class="cite" href="sources.html#src-C29">C29</a></td></tr><tr><td>Мангальная зона</td><td>ПП РФ № 1479 п. 65–66, прил. 4</td><td class="form">пожарные требования</td><td>≥ 5 м до зданий, зона очистки ≥ 2 м, ёмкость ≤ 1 м³ <a class="cite" href="sources.html#src-C21">C21</a></td></tr><tr><td>Теплица, пергола, навес</td><td>СП 107.13330.2012, СП 82.13330.2016</td><td class="form">нет формы</td><td>снеговая нагрузка 100–400 Па, γ = 1,4 <a class="cite" href="sources.html#src-C36">C36</a></td></tr></tbody></table><p class="chartnote">Таблица вместо картинки: в PNG текст ячеек обрезался многоточиями. Данные — §2.9 отчёта.</p>
+      <figcaption>Регуляторная карта: вид изделия → форма подтверждения соответствия → стоимость
+        <a class="sec" href="report.html#2-9-регуляторика-барьер-зависит-от-вида-изделия-а-не-от-материала">§2.9</a>.
+        Источники: <a class="cite" href="sources.html#src-C1">C1</a>–C52 — ТР ЕАЭС 042/2017, ТР ТС 025/2012,
+        ТР ТС 007/2011, ГОСТ Р 52169-2012, ПП РФ № 1479, ПП Москвы № 623-ПП.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 5. ЧТО ДЕЛАТЬ ================= -->
+<section id="action">
+  <div class="sec-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 010 6h-4a3 3 0 000 6h5.5"/></svg>
+    <h2>Что делать: гипотезы, дорожная карта, векторы</h2>
+  </div>
+  <p class="sec-sub">Каждая гипотеза проверяется измеримым критерием; каждый этап дорожной карты имеет критерий успеха в цифрах.</p>
+
+  <div class="grid-2-1">
+    <!-- карточка 12 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        Три продуктовые гипотезы с измеримым критерием: 8 продаж с SKU в месяц, 10 000 ₽ с карточки, серия 50–100 шт</h3>
+      <p class="h3src">Источник тезиса: <a class="sec" href="report.html#6-2-три-продуктовые-гипотезы-с-проверкой">§6.2</a></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Гипотеза</th><th>Ценовой коридор и барьер</th><th>Критерий проверки</th><th>Источник</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>1. Серия настольных игр и наборов «собери сам»</td>
+              <td><span class="n">400–2 800 ₽</span>, себестоимость по модели 330 ₽; при 400 ₽ упаковка ≤ 1,3 л,
+                при 2 800 ₽ — ≤ 9,3 л, при средней цене 604 ₽ — ≤ 2,0 л</td>
+              <td>12 SKU, sell-through на Ozon за 60 дней при ставке рекламы 8 %; цель — не менее 8 продаж с SKU
+                в месяц</td>
+              <td><a class="sec" href="report.html#6-2-три-продуктовые-гипотезы-с-проверкой">§6.2</a>
+                <a class="cite" href="sources.html#src-A31">A31</a></td>
+            </tr>
+            <tr>
+              <td>2. Линейка изделий для животных: лежанки, домики, кормушки</td>
+              <td><span class="n">900–3 500 ₽</span>; отказное письмо от 3 500–5 670 ₽ за 1–2 дня</td>
+              <td>6 SKU в неутеплённой версии, цена ≥ 300 ₽/л; цель — 10 000 ₽/мес с одной карточки за 90 дней</td>
+              <td><a class="sec" href="report.html#6-2-три-продуктовые-гипотезы-с-проверкой">§6.2</a>
+                <a class="cite" href="sources.html#src-C37">C37</a> <a class="cite" href="sources.html#src-C38">C38</a>
+                <a class="cite" href="sources.html#src-C40">C40</a></td>
+            </tr>
+            <tr>
+              <td>3. Модульные системы хранения малого формата</td>
+              <td>полка стеллажа <span class="n">1 066 ₽</span>; декларация по ТР ТС 025/2012 от 12 000 ₽</td>
+              <td>Декларация окупается только при серии: начать с 50–100 шт/мес, иначе документы дороже товара</td>
+              <td><a class="sec" href="report.html#6-2-три-продуктовые-гипотезы-с-проверкой">§6.2</a>
+                <a class="cite" href="sources.html#src-A47">A47</a> <a class="cite" href="sources.html#src-C47">C47</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Гипотеза 4 — журнальные столики и скамьи-лавки — не рекомендуется: по модели они не проходят
+        правило объёма; если делать — только под заказ и по цене от 3 500 ₽ с доставкой и сборкой сверх цены изделия
+        <a class="sec" href="report.html#6-2-три-продуктовые-гипотезы-с-проверкой">§6.2</a>.</p>
+    </div>
+
+    <!-- карточка 15 -->
+    <div class="card">
+      <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 4v10l-4 4H7l-4-4V7l4-4z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+        Чего делать не следует: семь запретов с доказанным убытком</h3>
+      <ol>
+        <li>Не выходить на маркетплейс с изделиями объёмнее ~15 л упаковки (и только при цене ≥ 4 500 ₽) —
+          отрицательная маржа · <a class="cite" href="sources.html#src-B57">B57</a></li>
+        <li>Не входить в теплицы и мангальные зоны из фанеры — ниши не существует ·
+          <span class="gap">пробел в данных A-GAP-1, A-GAP-2</span> ·
+          <a class="sec" href="report.html#6-9-чего-делать-не-следует">§6.9</a></li>
+        <li>Не демпинговать в категории настольных игр: 69 моделей у одного производителя по 604 ₽ в среднем
+          <a class="cite" href="sources.html#src-A31">A31</a> и 1 000+ SKU в маркетплейс-категории
+          <a class="cite" href="sources.html#src-A68">A68</a></li>
+        <li>Не начинать с детской мебели: сертификат 22 000–25 000 ₽ и 7–20 дней
+          <a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-C48">C48</a>
+          плюс декларация по ТР ТС 007/2011 <a class="cite" href="sources.html#src-C13">C13</a></li>
+        <li>Не оформлять декларацию под единичное изделие: 12 000 ₽ документов на полку за 1 066 ₽
+          <a class="cite" href="sources.html#src-C47">C47</a> <a class="cite" href="sources.html#src-A47">A47</a></li>
+        <li>Не обещать маркетплейс-канал для крупных конструкций: установка детского домика стоит 27 % цены изделия
+          <a class="cite" href="sources.html#src-A34">A34</a></li>
+        <li>Не планировать на официальной статистике по нише — её нет; все оценки объёма модельные и пересчитываются
+          на своих данных после пилота · <a class="sec" href="report.html#6-9-чего-делать-не-следует">§6.9</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- карточка 13 -->
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 010 6h-4a3 3 0 000 6h5.5"/></svg>
+      Дорожная карта: этап 4 — точка остановки, если критерий не выполнен</h3>
+    <p class="h3src">Источник тезиса: <a class="sec" href="report.html#6-7-дорожная-карта">§6.7</a></p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Этап</th><th>Срок</th><th>Содержание</th><th>Критерий успеха</th></tr></thead>
+        <tbody>
+          <tr><td>0. Разведка</td><td><span class="n">2–3 недели</span></td>
+            <td>Запросить у владельца цеха параметры; собрать 5 конкурентов на Ozon/WB по 10 SKU, снять объёмы упаковки
+              и фактические цены после промо</td>
+            <td>Получена матрица «SKU → объём → цена → отзывы»</td></tr>
+          <tr><td>1. Продуктовый фильтр</td><td><span class="n">1 неделя</span></td>
+            <td>Отобрать 12–15 SKU: объём ≤ 15 л, цена ≥ 300 ₽/л, себестоимость ≤ 600 ₽; изготовить 3–5 образцов</td>
+            <td>По всем SKU правило объёма выполнено с запасом 20 %</td></tr>
+          <tr><td>2. Регуляторный контур</td><td><span class="n">2–4 недели</span></td>
+            <td>Отказное письмо для изделий для животных; запрос в сертификационный центр по классификации
+              настольных игр</td>
+            <td>Письменный ответ по классификации; отказное письмо получено</td></tr>
+          <tr><td>3. Пилот на Ozon</td><td><span class="n">2 месяца</span></td>
+            <td>12–15 SKU, FBO, реклама 8 %, контроль возвратов по причинам</td>
+            <td>Sell-through ≥ 8 продаж/SKU в месяц; возвраты ≤ 12 %</td></tr>
+          <tr><td>4. Решение об инвестициях</td><td><span class="n">1 месяц</span></td>
+            <td>По итогам пилота — сценарий 1 (550–900 тыс. ₽) либо отказ</td>
+            <td>Подтверждённая ёмкость ≥ 400 шт/мес</td></tr>
+          <tr><td>5. Масштабирование</td><td><span class="n">3–6 месяцев</span></td>
+            <td>Расширение линейки, выход на WB и Авито, запуск страницы на своём сайте</td>
+            <td>Выручка ≥ 700 тыс. ₽/мес; прибыль положительна 2 месяца подряд</td></tr>
+          <tr><td>6. Смежный продукт</td><td><span class="n">6–12 месяцев</span></td>
+            <td>Декларация по ТР ТС 025/2012 для линейки полок и подставок (от 12 000 ₽); подготовка к маркировке 2027</td>
+            <td>Серия 80–120 шт/мес по декларированной позиции</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Сроки и критерии — <a class="sec" href="report.html#6-7-дорожная-карта">§6.7</a>; порог возвратов
+      ≤ 12 % — <a class="cite" href="sources.html#src-B27">B27</a>; декларация от 12 000 ₽ —
+      <a class="cite" href="sources.html#src-C47">C47</a>.</p>
+  </div>
+
+  <!-- карточка 14 -->
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14"/><path d="M13 7l5 5-5 5"/></svg>
+      Векторы оптимизации: от чего к чему стремиться, с эффектом в рублях</h3>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>№</th><th>От</th><th>К</th><th>Правило</th><th>Эффект</th></tr></thead>
+        <tbody>
+          <tr><td>З1</td><td>жёсткий короб 400×300×150 (18 л)</td><td>плоский пакет 400×300×30 (3,6 л)</td>
+            <td>объём измеряется по транспортной упаковке</td><td><span class="n">5 040 → 1 008 ₽</span> — порог цены</td></tr>
+          <tr><td>З2</td><td>заполнение 11–39 %</td><td>60–85 %</td>
+            <td>мелкие детали вкладываются в габарит самой крупной</td><td>цена литра ×1,5–5</td></tr>
+          <tr><td>З3</td><td>изделия 18–42 л</td><td>≤ 15 л при цене ≥ 4 500 ₽</td>
+            <td>P ≥ 300 × V</td><td>уход из убытка <span class="n">−1 054…−2 159 ₽/шт</span></td></tr>
+          <tr><td>З4</td><td>30 дней на складе</td><td>≤ 15 дней</td>
+            <td>хранение тарифицируется за литр в сутки</td><td>до <span class="n">−45 ₽/л</span> на Ozon после бесплатного окна</td></tr>
+          <tr><td>З5</td><td>возвраты 25 %</td><td>9 %</td>
+            <td>переупаковка, ОТК по комплектности, инструкция</td><td>≈ <span class="n">+80 ₽/шт</span></td></tr>
+          <tr><td>З6</td><td>себестоимость 2 585–4 575 ₽</td><td>330–600 ₽</td>
+            <td>себестоимость ≤ 45 % цены минус литровые издержки</td><td>переход из убытка в плюс</td></tr>
+          <tr><td>З7</td><td>один сорт на всё</td><td>4/4 НШ для скрытых деталей, 1/2 Ш2 для лицевых</td>
+            <td>сорт выбирается по видимости детали</td><td>до <span class="n">−1 300…−2 300 ₽</span> на лист</td></tr>
+          <tr><td>З8</td><td>декларация на каждое изделие</td><td>отказное письмо + одна декларация на линейку</td>
+            <td>документ оформляется на серию</td><td><span class="n">12 000 ₽</span> на полку за <span class="n">1 066 ₽</span> → ~1 % цены при 100 шт/мес</td></tr>
+          <tr><td>З9</td><td>один маркетплейс на всё</td><td>площадка для мелочи + прямой канал для крупного</td>
+            <td>канал выбирается по объёму упаковки</td><td><span class="n">12–20 п.п.</span> нагрузки</td></tr>
+          <tr><td>З10</td><td>300 шт/мес (−94 000 ₽/мес)</td><td>≥ 400 шт/мес</td>
+            <td>точка безубыточности 397 шт/мес</td><td><span class="n">+97 000 ₽/мес</span> на каждые 100 шт сверх точки</td></tr>
+          <tr><td>З11</td><td>уличная сезонная линейка</td><td>indoor ≥ 50 %</td>
+            <td>indoor-категории сглаживают сезон</td><td>сглаживание зимнего разрыва</td></tr>
+          <tr><td>З12</td><td>до 20 % цены товара</td><td>5,8 % выручки</td>
+            <td>ДРР у продвигающихся селлеров</td><td>до <span class="n">−14 п.п.</span> нагрузки</td></tr>
+          <tr><td>З13</td><td>полный парк 3,5–5,0 млн ₽</td><td>сценарий 1: 550–900 тыс. ₽</td>
+            <td>оборудование покупается под подтверждённый объём</td><td><span class="n">−2,6…−4,1 млн ₽</span> отложенных вложений</td></tr>
+          <tr><td>З14</td><td>сначала станок</td><td>сначала 10 SKU на Авито и ярмарка</td>
+            <td>вход в эксперимент ≤ 5 % инвестиций</td><td>до <span class="n">900 тыс. ₽</span> сохранено при отрицательном результате</td></tr>
+          <tr><td>З15</td><td>«оформим потом»</td><td>письменное заключение до первой партии</td>
+            <td>классификация фиксируется до запуска</td><td>защита от штрафа <span class="n">100 000–1 000 000 ₽</span></td></tr>
+          <tr><td>З16</td><td>16 ₽/кг или 3 900 ₽/м³</td><td>плотность упаковки выше 244 кг/м³</td>
+            <td>платится максимум из двух ставок</td><td>для лёгких упаковок выгоднее объём, для плотных — вес</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Эффекты в рублях — <span class="model">модельная оценка</span> на параметрах
+      <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a> (чек 2 200 ₽, себестоимость
+      450 ₽, выпуск 300–500 шт/мес), если не указано иное ·
+      <a class="sec" href="report.html#приложение-з-сводка-векторов-оптимизации">Приложение З</a>.
+      ДРР 5,8 % — <a class="cite" href="sources.html#src-B19">B19</a>; тарифы сборного груза —
+      <a class="cite" href="sources.html#src-D29">D29</a> <a class="cite" href="sources.html#src-D30">D30</a>.</p>
+  </div>
+
+  <!-- карточка 16 -->
+  <div class="card">
+    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.2-1.5 2.3"/><path d="M12 17v.3"/></svg>
+      Главный пробел — официальной статистики по нише не существует</h3>
+    <p>Параметры цеха неизвестны: площадка, парк оборудования, загрузка, ФОТ и ассортимент не заданы, поэтому все
+      экономические расчёты ведутся в диапазонах
+      <a class="sec" href="report.html#1-3-границы-и-что-не-удалось-проверить">§1.3</a>.</p>
+
+    <ul>
+      <li>Официальной статистики по продажам B2C-изделий из фанеры нет ни в Росстате, ни на площадках, ни в отраслевых
+        обзорах — <span class="gap">пробел в данных A-GAP-4</span> ·
+        <a class="sec" href="report.html#г-1-пробелы-в-данных-что-найти-не-удалось">Приложение Г.1</a></li>
+      <li>Нет норм выработки и себестоимости часа фанерного изделия: выход деталей из листа 65 % и трудоёмкость —
+        модельные допущения — <span class="gap">пробел в данных A-GAP-9, D-GAP</span> ·
+        <a class="sec" href="report.html#д-2-модельные-допущения-все-помечены-в-расчёте">Приложение Д.2</a></li>
+      <li>Нет тарифов на электроэнергию для деревообработки — энергозатраты оцениваются только по мощностям станков ·
+        <a class="cite" href="sources.html#src-D14">D14</a> <a class="cite" href="sources.html#src-D15">D15</a>
+        <a class="cite" href="sources.html#src-D21">D21</a> <a class="cite" href="sources.html#src-D22">D22</a></li>
+      <li>Нет подтверждённого шлифовального станка для листовых материалов: цены в прайсах относятся к металлообработке —
+        <span class="gap">пробел в данных D-GAP</span></li>
+      <li>Актуальность редакции ТР ТС 025/2012 на 12.2026 не верифицирована: в карточке указана дата изменения
+        30.06.2026, текст изменений не открывался ·
+        <a class="cite" href="sources.html#src-C8">C8</a> <span class="gap">пробел в данных C-GAP-8</span></li>
+      <li>Актуальных программ поддержки на 2026 не подтверждено: по МО открыты только итоги 2025 с отменой отбора
+        по субсидии промышленным предприятиям ·
+        <a class="cite" href="sources.html#src-D41">D41</a> <a class="cite" href="sources.html#src-D42">D42</a></li>
+      <li>Цена лазерного CO₂-станка в открытых прайсах не зафиксирована — используется рыночный ориентир
+        250–450 тыс. ₽ <span class="model">модельная оценка</span> ·
+        <a class="sec" href="report.html#1-3-границы-и-что-не-удалось-проверить">§1.3</a></li>
+      <li>288 URL раздела S лога — маршрутизаторы, а не открытые страницы: для цитат отчёта нужны открытые страницы ·
+        <a class="sec" href="report.html#г-2-что-проверить-дальше-в-порядке-приоритета">Приложение Г.2</a></li>
+    </ul>
+
+    <div class="callout">
+      <div class="h">Что нужно запросить у владельца цеха</div>
+      <p>Двенадцать параметров — от площади цеха и состава парка оборудования до системы налогообложения и опыта
+        работы с маркетплейсами — переводят расчёт из модельного в расчётный
+        <a class="sec" href="report.html#д-1-что-нужно-от-владельца-цеха-для-перевода-расчёта-из-модельного-в-р">Приложение Д.1</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. МЕТОДОЛОГИЯ ================= -->
+<section id="method">
+  <div class="method">
+    <h2>Методология: как считалось и что осталось непроверенным</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Как считалось</h3>
+        <p>Сбор шёл пятью волнами: 16 собственных запросов web_search (288 уникальных URL), 25 итераций поиска в волне A,
+          14 в волне B, 12 в волне C, 20+ в волне D, плюс 45–50 прямых web_fetch на ключевых страницах каждой волны.
+          Каждое число привязано к URL; расчётная часть выполнена воспроизводимым скриптом _raw/calc.py ·
+          <a class="sec" href="report.html#1-2-методика">§1.2</a>.</p>
+      </div>
+      <div>
+        <h3>Три статуса числа</h3>
+        <ul>
+          <li><b>Измеренное</b> — значение прочитано на странице источника: цены, тарифы, штрафы, сроки.</li>
+          <li><b>Правило</b> — производная от измеренных тарифов: маржинальная цена литра, порог цены,
+            критическая плотность 244 кг/м³ ·
+            <a class="sec" href="report.html#приложение-и-реестр-правил-и-формул">Приложение И</a></li>
+          <li><b>Модельная оценка</b> — расчёт с допущениями; помечен в тексте и в Приложении Д.2 ·
+            <a class="sec" href="report.html#1-4-как-читать-отчёт-метод-вектор-источник">§1.4</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Что помечено как модельная оценка</h3>
+        <ul>
+          <li>Объём рынка 0,4–1,6 млрд ₽/год и доля цеха 0,79 % ·
+            <a class="sec" href="report.html#3-5-сведение">§3.5</a></li>
+          <li>Точка безубыточности 397 шт/мес, прибыль +246 150 ₽/мес, окупаемость 4,9 мес ·
+            <a class="sec" href="report.html#6-5-экономика-направления-три-сценария">§6.5</a></li>
+          <li>Себестоимость изделий: игра 330 ₽, столик 2 585 ₽, будка 2 738 ₽, лавка 4 575 ₽ ·
+            <a class="sec" href="report.html#2-7-экономика-одного-изделия-где-уходит-маржа">§2.7</a></li>
+          <li>Потребление фанеры цехом: 85 листов/мес, 54,9 м³/год — 0,0017 % выпуска РФ ·
+            <a class="sec" href="report.html#3-6-sam-и-som-сколько-реально-может-взять-один-цех">§3.6</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Что осталось непроверенным</h3>
+        <p>Восемнадцать пробелов в данных и восемь пунктов «что проверить дальше» — от действующей редакции
+          ТР ТС 025/2012 и классификации настольных игр до реальных объёмов упаковки конкурентов и норм выработки
+          <a class="sec" href="report.html#приложение-г-пробелы-и-что-проверить-дальше">Приложение Г</a>.
+          Часть страниц маркетплейсов и PDF-нормативов отдавала антибот-оболочку: данные по ним взяты из
+          индексированной выдачи, а не из живого fetch ·
+          <a class="sec" href="report.html#1-2-методика">§1.2</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Визуальная страница по отчёту «Изделия из фанеры для конечного пользователя как дополнительное направление для
+    столярного цеха». Москва и ближайшее Подмосковье, 2024–2026. Дата сбора данных 12.12.2026, редакция 2.0 —
+    <a href="report.html">отчёт</a>.</p>
+  <p>Полный текст: <a href="report.html">отчёт</a> · <a href="sources.html">лог источников</a> ·
+    <a href="plan.html">план исследования</a>. Все числа на странице взяты из отчёта; модельные оценки помечены
+    отдельно.</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var INK='#1d1c19', MUTED='#6b675f', LINE='#e2ddd3', GREEN='#2f6f5e', ORANGE='#c97b3f', RED='#8f2d1f';
+  var FONT="Manrope, 'DejaVu Sans', sans-serif";
+  Chart.defaults.font.family = FONT;
+  Chart.defaults.color = MUTED;
+  function box(id){ return document.getElementById(id).getContext('2d'); }
+  function src(x){ return 'Источники: ' + x; }
+
+  // 1. Ценовые коридоры — плавающие полосы, логарифмическая шкала
+  var corr = [
+    ['Настольные игры', 40, 5000], ['Кормушки', 229, 594], ['Велопарковки', 1740, 2630],
+    ['Подносы и подставки', 380, 6000], ['Журнальные столики', 1097, 5747],
+    ['Скамьи-лавки 15 мм', 4735, 4906], ['Будки для животных', 892, 31000],
+    ['Детские домики', 69700, 640942]
+  ];
+  new Chart(box('c-corridors'), {
+    type: 'bar',
+    data: { labels: corr.map(function(r){return r[0];}),
+      datasets: [{ label: 'наблюдаемый диапазон цены, ₽', data: corr.map(function(r){return [r[1], r[2]];}),
+        backgroundColor: 'rgba(47,111,94,.28)', borderColor: GREEN, borderWidth: 1, borderRadius: 4 }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: function(c){ var v=c.raw; return v[0].toLocaleString('ru-RU')+' — '+v[1].toLocaleString('ru-RU')+' ₽'; } } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'цена единицы, ₽ (логарифмическая шкала)' },
+          grid: { color: LINE } },
+        y: { grid: { display: false } } } }
+  });
+
+  // 2. Модельная себестоимость
+  var cost = [['Настольная игра 4 мм', 330], ['Журнальный столик 15 мм', 2585],
+              ['Будка ФСФ 6 мм', 2738], ['Скамья-лавка 15 мм', 4575]];
+  new Chart(box('c-cost'), {
+    type: 'bar',
+    data: { labels: cost.map(function(r){return r[0];}),
+      datasets: [{ label: 'модельная себестоимость, ₽', data: cost.map(function(r){return r[1];}),
+        backgroundColor: [GREEN, GREEN, ORANGE, ORANGE], borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: function(c){ return c.raw.toLocaleString('ru-RU')+' ₽ (модельная оценка)'; } } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'себестоимость, ₽' }, grid: { color: LINE } },
+        x: { grid: { display: false } } } }
+  });
+
+  // 3. Правило объёма: цена рынка против порога 300 ₽/л
+  var vol = [['Игра, плоский пакет 3,6 л', 2767, 1080], ['Игра, жёсткий короб 18 л', 2767, 5400],
+             ['Игра, средняя цена 3,6 л', 604, 1080], ['Журнальный столик 10,8 л', 2400, 3240],
+             ['Будка ФСФ 18 л', 3045, 5400], ['Скамья-лавка 42 л', 4906, 12600]];
+  new Chart(box('c-volume'), {
+    type: 'bar',
+    data: { labels: vol.map(function(r){return r[0];}),
+      datasets: [
+        { label: 'цена на рынке, ₽', data: vol.map(function(r){return r[1];}), backgroundColor: GREEN, borderRadius: 5 },
+        { label: 'порог 300 ₽/л, ₽', data: vol.map(function(r){return r[2];}), backgroundColor: ORANGE, borderRadius: 5 } ] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: function(c){ return c.dataset.label+': '+c.raw.toLocaleString('ru-RU')+' ₽'; } } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: '₽' }, grid: { color: LINE } },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }
+  });
+
+  // 4. Нагрузка каналов — диапазоны
+  var ch = ['Wildberries', 'Ozon (FBO)', 'Яндекс Маркет', 'Avito', 'Свой сайт'];
+  var plat = [[12,25],[10,22],[8,20],[1,5],[5,10]];
+  var full = [[30,36],[25,31],[27,33],[9,13],[8,16]];
+  new Chart(box('c-channels'), {
+    type: 'bar',
+    data: { labels: ch,
+      datasets: [
+        { label: 'нагрузка площадки, %', data: plat, backgroundColor: 'rgba(47,111,94,.45)', borderRadius: 5 },
+        { label: 'полная нагрузка, %', data: full, backgroundColor: ORANGE, borderRadius: 5 } ] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: function(c){ var v=c.raw; return c.dataset.label+': '+v[0]+'—'+v[1]+' %'; } } } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: '% от цены' }, grid: { color: LINE } },
+        x: { grid: { display: false } } } }
+  });
+
+  // 5. Рынок фанеры: выпуск по годам + одна точка цены за 2025 год
+  new Chart(box('c-plywood'), {
+    type: 'bar',
+    data: { labels: ['2020','2021','2022','2023','2024','2025'],
+      datasets: [
+        { label: 'выпуск фанеры, млн м³', data: [4.198, 4.550, 3.301, 3.259, 3.425, 3.2],
+          backgroundColor: [GREEN, GREEN, GREEN, GREEN, GREEN, ORANGE], borderRadius: 5, yAxisID: 'y' },
+        { type: 'scatter', label: 'цена производителей, тыс. ₽/м³', data: [{x: '2025', y: 40.5}],
+          backgroundColor: RED, borderColor: '#fff', borderWidth: 2, pointRadius: 8, yAxisID: 'y1' } ] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'выпуск, млн м³' }, grid: { color: LINE } },
+        y1: { position: 'right', beginAtZero: true, title: { display: true, text: 'цена, тыс. ₽/м³' }, grid: { display: false } },
+        x: { grid: { display: false } } } }
+  });
+
+  // 6. ТЭО: три сценария
+  new Chart(box('c-teo'), {
+    type: 'bar',
+    data: { labels: ['Пессимист, 150 шт/мес', 'База, 300 шт/мес', 'Оптимист, 500 шт/мес'],
+      datasets: [{ label: 'прибыль цеха, тыс. ₽/мес', data: [-226.125, -94, 246.15],
+        backgroundColor: [RED, MUTED, GREEN], borderRadius: 5 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: function(c){ return c.raw.toLocaleString('ru-RU')+' тыс. ₽/мес (модельная оценка)'; } } } },
+      scales: { y: { title: { display: true, text: 'тыс. ₽/мес' }, grid: { color: LINE } },
+        x: { grid: { display: false } } } }
+  });
+})();
+</script>
+
+</body>
+</html>
